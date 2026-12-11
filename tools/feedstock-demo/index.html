@@ -59,6 +59,14 @@ nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 10px 8px;scrollbar-width
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs a{flex:none;display:flex;align-items:center;gap:7px;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;transition:background .15s}
 nav.tabs a:hover{background:rgba(255,255,255,.14)}
+.badge{margin-left:auto;min-width:20px;padding:1px 6px;border-radius:99px;background:#FFC53D;color:#3B2A00;font-size:11.5px;font-weight:800;text-align:center;line-height:18px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--dot);font-weight:600;font-size:14px}
+.steps li:first-child{border-top:0}
+.steps .grow{flex:1}
+.steps .tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.steps li.ok{color:var(--soft);font-weight:500}
+.steps li.ok .tick{background:var(--go-solid);border-color:var(--go-solid)}
 .ico{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on,nav.tabs a.on:hover{background:#fff;color:var(--brand-dark);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .theme-btn{flex:none;background:var(--brand-dark);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;min-height:38px;padding:6px 10px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -166,6 +174,8 @@ tfoot td{font-weight:700;background:var(--alt)}
 .stop-n{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .stop-time{font-family:var(--mono);font-size:12.5px;font-weight:600}
 .stop-ctl{flex:none;justify-content:flex-end;max-width:150px}
+.h-tools{margin:0;flex-wrap:nowrap}
+@media (max-width:620px){.h-tools{flex-basis:100%}.h-tools input{flex:1}}
 @media (max-width:620px){.stop-row{flex-wrap:wrap}.stop-ctl{flex-basis:100%;max-width:none;justify-content:flex-start;padding-left:36px}}
 .travel{font-size:12px;color:var(--soft);padding:4px 14px 4px 50px;background:var(--alt);border-top:1px solid var(--dot)}
 .travel.base{font-weight:600;color:var(--ink)}
@@ -230,7 +240,7 @@ tfoot td{font-weight:700;background:var(--alt)}
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script>window.BOF_KEY='bof.feedstock.sampledemo';window.BOF_AUTOSAMPLE=true;</script>
+<script>window.BOF_KEY='bof.feedstock.sampledemo2';window.BOF_AUTOSAMPLE=true;</script>
 <script>
 /* Buyofuel Feedstock pilot: data store, helpers, forms, maps.
    Everything lives in this browser's localStorage. Records carry _u (updated at)
@@ -370,7 +380,7 @@ function download(name,text,type){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));
   a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
 }
-function csv(rows){return rows.map(function(r){return r.map(function(c){c=c==null?'':String(c);if(/^[=+\-@\t]/.test(c)&&isNaN(c))c="'"+c;return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\n');}
+function csv(rows){return rows.map(function(r){return r.map(function(c){c=c==null?'':String(c);if(/^[=+\-@\t]/.test(c)&&isNaN(c)&&!/^="\d+"$/.test(c))c="'"+c;return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\n');}
 function shareText(title,text){
   if(navigator.share){navigator.share({title:title,text:text}).catch(function(){});return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Copied. Paste it into WhatsApp.');},function(){showText(title,text);});}
@@ -485,7 +495,7 @@ function vtxIcon(){return L.divIcon({className:'',html:'<div class="vtx"></div>'
 
 window.FS={$:$,$$:$$,esc:esc,pad:pad,iso:iso,today:today,addDays:addDays,dayDiff:dayDiff,fmtDate:fmtDate,nowHM:nowHM,hmToMin:hmToMin,minToHM:minToHM,durTxt:durTxt,
   num:num,r1:r1,r2:r2,fmt:fmt,inr:inr,uid:uid,code:code,sum:sum,by:by,hav:hav,polyAcres:polyAcres,centroid:centroid,gps:gps,
-  TABLES:TABLES,all:all,get:get,put:put,del:del,mergeIn:mergeIn,replaceAll:replaceAll,raw:function(){return db;},
+  TABLES:TABLES,all:all,get:get,put:put,del:del,mergeIn:mergeIn,replaceAll:replaceAll,raw:function(){return db;},markBackup:function(){db.meta.lastBackup=Date.now();save();},lastBackup:function(){return db.meta.lastBackup||0;},
   plantId:plantId,setPlant:setPlant,plant:plant,mine:mine,toast:toast,download:download,csv:csv,shareText:shareText,
   openForm:openForm,openView:openView,optList:optList,roundQ:roundQ,snapHM:snapHM,closeModal:closeModal,confirmBox:confirmBox,EMBED:EMBED,setModalCleanup:function(f){modalCleanup=f;},
   hasMap:hasMap,mkMap:mkMap,killMaps:killMaps,dropMap:dropMap,pinIcon:pinIcon,vtxIcon:vtxIcon};
@@ -600,7 +610,7 @@ function tripRoute(t){var y=nm('yards',t.yardId)||'dump yard',l=legOf(t);return 
 function tripStatus(t){return t.status==='Delivered'&&!toPlant(t)?'At yard':t.status;}
 function tripTonnes(t){
   var p=F.get('plants',t.plantId)||{};
-  if(num(t.grossKg)&&num(t.tareKg))return {t:(num(t.grossKg)-num(t.tareKg))/1000,weighed:true};
+  if(num(t.grossKg)>0&&has(t.tareKg))return {t:(num(t.grossKg)-num(t.tareKg))/1000,weighed:true};
   return {t:gotBales(t)*(num(p.baleKg)||0)/1000,weighed:false};
 }
 function billedTripIds(){var s={};F.all('bills').forEach(function(b){(b.tripIds||[]).forEach(function(id){s[id]=b;});});return s;}
@@ -889,12 +899,13 @@ function editField(id,defaults){
       mount:function(el,r,form){geoMount(el,geo,form);},
       read:function(el,out){var la=$('[name=lat]',el).value.trim(),ln=$('[name=lng]',el).value.trim();out.lat=la===''?'':num(la);out.lng=ln===''?'':num(ln);out.boundary=geo.pts;return true;}},
     {k:'notes',label:'Notes (access road, wet patches, power lines)',type:'textarea'}],
-    onSave:function(v){
-      if(v._newFarmer){v.farmerId=F.put('farmers',Object.assign({plantId:F.plantId()},v._newFarmer)).id;}
+    onSave:function(v){var dupName='';
+      if(v._newFarmer){var ph=String(v._newFarmer.phone||'').replace(/\D/g,'').slice(-10),same=ph.length===10&&F.mine('farmers').filter(function(x){return String(x.phone||'').replace(/\D/g,'').slice(-10)===ph;})[0];
+        if(same){v.farmerId=same.id;dupName=same.name;}else v.farmerId=F.put('farmers',Object.assign({plantId:F.plantId()},v._newFarmer)).id;}
       delete v._newFarmer;delete v.farmerSel;delete v.geo;
       var r=Object.assign({},rec,v);if(!r.plantId)r.plantId=F.plantId();
       if(!has(r.lat)&&r.boundary.length){var c=F.centroid(r.boundary);r.lat=+c[0].toFixed(6);r.lng=+c[1].toFixed(6);}
-      F.put('fields',r);render();F.toast('Field saved');},
+      F.put('fields',r);render();F.toast(dupName?'Field saved under '+dupName+', who already has this phone number':'Field saved');},
     canDelete:function(){return inUse('fields',id);},
     onDelete:id?function(){F.del('fields',id);render();}:null});
 }
@@ -945,6 +956,13 @@ function empty(msg){return '<div class="empty">'+msg+'</div>';}
 function tel(p){return p?'<a href="tel:'+esc(String(p).replace(/[^\d+]/g,''))+'">'+esc(p)+'</a>':'';}
 function nav(p){return p?'<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p[0]+','+p[1]+'">Navigate</a>':'';}
 
+function setupCard(p){
+  var st=[['Plant coordinates',!!ppos(p),'plants','Plants'],['Equipment base (night halt)',F.mine('bases').length>0,'machines','Machines, Bases'],['Machines at this plant',myMachines().length>0,'machines','Machines'],
+    ['A machine set',F.mine('sets').length>0,'machines','Machines, Sets'],['First farm captured',F.mine('fields').length>0,'farms','Farms'],['Dump yard',F.mine('yards').length>0,'transport','Transport, Dump yards']];
+  var done=st.filter(function(s){return s[1];}).length;if(done===st.length)return '';
+  return '<div class="card"><h2>Getting this plant ready</h2><p class="sub">'+done+' of '+st.length+' done. This card goes away once all are ticked.</p><ul class="steps">'+st.map(function(s){
+    return '<li class="'+(s[1]?'ok':'')+'"><span class="tick">'+(s[1]?'&#10003;':'')+'</span><span class="grow">'+esc(s[0])+'</span>'+(s[1]?'':btn(s[3],'go','data-tab="'+s[2]+'"','sm'))+'</li>';}).join('')+'</ul></div>';
+}
 VIEW.dash=function(){
   var p=F.plant();
   if(!p)return head('CBG feedstock aggregation','Start by adding a CBG plant where Buyofuel holds an order.',btn('Add CBG plant','edit','data-t="plants"','pri'))+
@@ -957,7 +975,8 @@ VIEW.dash=function(){
   var baledAc=sum(fields.filter(function(f){var s=fStatus(f);return s==='Baled'||s==='Cleared';}),function(f){return f.acres;});
   var overdue=fields.filter(function(f){return isOpen(f)&&readyDate(f)&&readyDate(f)<t;});
   var pct=num(p.orderQty)?Math.min(100,tons/num(p.orderQty)*100):0;
-  var h=head(p.name,esc([p.location,p.orderRef&&('Order '+p.orderRef),p.feedstock].filter(Boolean).join(' · ')));
+  var h=head(p.name,esc([p.location,p.orderRef&&('Order '+p.orderRef),p.feedstock].filter(Boolean).join(' · ')),btn('Capture farm','newField','','pri')+btn('Job card','edit','data-t="jobs"')+btn('Diesel','edit','data-t="diesel"')+btn('Trip','edit','data-t="trips"'));
+  h+=setupCard(p);
   h+='<div class="card"><h2>Order progress</h2><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+fmt(tons)+' t delivered</b><span class="muted">of '+fmt(p.orderQty,0)+' t ordered'+(p.orderEnd?', supply until '+fmtDate(p.orderEnd):'')+'</span></div><div class="bar big"><i style="width:'+pct+'%"></i></div>'+
     '<span class="muted">'+fmt(pct,0)+'% done. Bales made so far are about '+fmt(made*num(p.baleKg)/1000)+' t at '+fmt(p.baleKg,0)+' kg a bale.</span></div>';
   h+='<div class="grid four">'+kpi('Farmers',F.mine('farmers').length)+kpi('Fields',fields.length,fmt(acres)+' acres registered')+kpi('Acres baled',fmt(baledAc),fmt(acres?baledAc/acres*100:0,0)+'% of registered')+
@@ -967,7 +986,7 @@ VIEW.dash=function(){
   [t,F.addDays(t,1)].forEach(function(d,i){
     var r=routeFor(d),tl=r?timeline(r):[],n=sum(tl,function(x){return x.rows.length;});
     h+='<div class="card"><h2>'+(i?'Tomorrow':'Today')+', '+fmtDate(d)+'</h2>'+(n?'<ul class="list">'+tl.filter(function(x){return x.rows.length;}).map(function(x){
-      return '<li style="padding:8px 0"><span class="swatch" style="background:'+x.color+';margin-top:5px"></span><div class="main"><div class="t">'+esc(x.set.name)+'</div><div class="m">'+x.rows.length+' fields, '+fmt(x.acres)+' ac, '+F.minToHM(x.start)+' to '+F.minToHM(x.end)+'</div></div></li>';}).join('')+'</ul>':'<p class="sub">No route planned.</p>')+
+      return '<li style="padding:8px 0"><span class="swatch" style="background:'+x.color+';margin-top:5px"></span><div class="main"><div class="t">'+esc(x.set.name)+'</div><div class="m">'+x.rows.length+' field'+(x.rows.length===1?'':'s')+', '+fmt(x.acres)+' ac, '+F.minToHM(x.start)+' to '+F.minToHM(x.end)+'</div></div></li>';}).join('')+'</ul>':'<p class="sub">No route planned.</p>')+
       btn(n?'Open route':'Plan route','goRoute','data-d="'+d+'"','sm')+'</div>';
   });
   h+='</div>';
@@ -981,6 +1000,11 @@ VIEW.dash=function(){
   if(openJobs.length)al.push('<li><div class="main"><div class="t">'+openJobs.length+' job card'+(openJobs.length===1?' needs':'s need')+' closing</div><div class="m">In progress, or planned for a past date</div></div><div class="side">'+btn('Job cards','go','data-tab="jobs"','sm')+'</div></li>');
   var lying=fields.filter(function(f){return (m.made[f.id]||0)-(m.coll[f.id]||0)>0&&m.lastBale[f.id]&&F.dayDiff(m.lastBale[f.id],t)>=3;});
   if(lying.length)al.push('<li><div class="main"><div class="t">Bales lying 3+ days in '+lying.length+' field'+(lying.length===1?'':'s')+'</div></div><div class="side">'+btn('Bales','go','data-tab="bales"','sm')+'</div></li>');
+  var soon=fields.filter(function(f){return isOpen(f)&&f.harvestDate&&f.harvestSure!=='Confirmed'&&f.harvestDate<=F.addDays(t,2);});
+  if(soon.length)al.push('<li><div class="main"><div class="t">'+soon.length+' harvest date'+(soon.length===1?' is':'s are')+' still tentative</div><div class="m">Due within 2 days. Call the farmer and confirm.</div></div><div class="side">'+btn('Harvest','go','data-tab="harvest"','sm')+'</div></li>');
+  var noBank=farmerDues().filter(function(x){return x.due-x.paid>0&&!x.fa.accNo;});
+  if(noBank.length)al.push('<li><div class="main"><div class="t">'+noBank.length+' farmer'+(noBank.length===1?' is':'s are')+' owed money but '+(noBank.length===1?'has':'have')+' no bank account on file</div></div><div class="side">'+btn('Payments','goPay','','sm')+'</div></li>');
+  var bk=backupState();if(bk.n>=5)al.push('<li><div class="main"><div class="t">Back up this device</div><div class="m">'+esc(bk.txt)+'</div></div><div class="side">'+btn('Data','go','data-tab="data"','sm')+'</div></li>');
   h+='<div class="card tight"><div style="padding:14px 14px 4px"><h2>Needs attention</h2></div>'+(al.length?'<ul class="list">'+al.join('')+'</ul>':empty('Nothing flagged.'))+'</div>';
   return h;
 };
@@ -1047,7 +1071,7 @@ VIEW.harvest=function(){
     h+='<div class="setbox"><header><b>'+esc(g.label)+'</b><span class="chip '+(over?'stop':'')+'">'+g.list.length+' field'+(g.list.length===1?'':'s')+', '+fmt(ac)+' ac'+(cap&&g.date?', '+fmt(ac/cap)+' fleet-days':'')+'</span><span style="flex:1"></span>'+(g.date?btn('Plan '+fmtDate(g.date),'goRoute','data-d="'+g.date+'"','sm'):'')+'</header>'+
       g.list.sort(by('harvestDate')).map(function(f){var fa=farmerOf(f);
         return '<div class="stop-row"><div class="main" style="flex:1;min-width:0"><div class="click" data-act="editField" data-id="'+f.id+'"><b>'+esc(fLabel(f))+'</b> <span class="muted">'+esc([fa.village,fmt(f.acres)+' ac'].filter(Boolean).join(' · '))+'</span></div><div style="margin-top:4px">'+chip(fStatus(f))+' '+(f.harvestSure==='Confirmed'?'':'<span class="chip">tentative</span>')+'</div></div>'+
-          '<div class="tools" style="margin:0"><input type="date" aria-label="Harvest date" data-chg="hdate" data-id="'+f.id+'" value="'+esc(f.harvestDate||'')+'"></div></div>';}).join('')+'</div>';
+          '<div class="tools h-tools">'+(f.harvestDate&&f.harvestSure!=='Confirmed'?btn('Confirm','hOk','data-id="'+f.id+'"','sm'):'')+'<input type="date" aria-label="Harvest date" data-chg="hdate" data-id="'+f.id+'" value="'+esc(f.harvestDate||'')+'"></div></div>';}).join('')+'</div>';
   });
   return h;
 };
@@ -1131,8 +1155,10 @@ function candidates(d,route){
   ready.sort(function(a,b){return readyDate(a)<readyDate(b)?-1:1;});
   return {ready:ready,other:other};
 }
+function setDown(s){return (s.machineIds||[]).filter(function(id){return nm('machines',id,'status')==='Under maintenance';}).map(function(id){return nm('machines',id,'code');});}
 function autoPlan(d){
-  var r=routeFor(d,true),sets=F.mine('sets').sort(by('name'));
+  var r=routeFor(d,true),all=F.mine('sets').sort(by('name')),sets=all.filter(function(s){return !setDown(s).length;});
+  autoPlan.skipped=all.filter(function(s){return setDown(s).length;}).map(function(s){return s.name;});
   r.stops=[];F.put('routes',r);memo=null; /* so fields on the old plan count as ready again */
   var cand=candidates(d,r).ready.slice();
   var st=sets.map(function(s){return {s:s,pos:setBase(s),home:setBase(s),t:0,limit:(num(s.shiftHours)||10)*60,n:0};});
@@ -1167,10 +1193,10 @@ VIEW.route=function(){
   if(!ppos(p))h+='<div class="note">This plant has no coordinates, so the first leg of each route has no travel time. Add them under Plants.</div>';
   h+='<div class="cols wide-left"><div>';
   tl.forEach(function(x){
-    var s=x.set;
+    var s=x.set,dn=setDown(s);
     h+='<div class="setbox"><header><span class="swatch" style="background:'+x.color+'"></span><b>'+esc(s.name)+'</b><span class="muted">'+esc(nm('operators',s.operatorId))+'</span><span style="flex:1"></span>'+
-      '<span class="chip '+(x.over?'stop':x.rows.length?'go':'')+'">'+x.rows.length+' field'+(x.rows.length===1?'':'s')+', '+fmt(x.acres)+' ac'+(x.rows.length?', '+F.durTxt(x.end-x.start)+' of '+fmt(x.limit/60)+' h':'')+'</span></header>';
-    if(!x.rows.length)h+=empty('Nothing assigned.');
+      '<span class="chip '+(x.over?'stop':x.rows.length?'go':'')+'">'+x.rows.length+' field'+(x.rows.length===1?'':'s')+', '+fmt(x.acres)+' ac'+(x.rows.length?', '+F.durTxt(x.end-x.start)+' of '+fmt(x.limit/60)+' h':'')+'</span>'+(dn.length?'<span class="chip stop">'+esc(dn.join(', '))+' under maintenance</span>':'')+'</header>';
+    if(!x.rows.length)h+=empty(dn.length?'Left out of auto-plan until the machine is back.':'Nothing assigned.');
     else h+='<div class="travel base">Leaves '+esc(baseName(s))+' at '+F.minToHM(x.start)+'</div>';
     x.rows.forEach(function(row,i){
       var f=row.f,fa=farmerOf(f),pos=fpos(f),late=row.fin-x.start>x.limit;
@@ -1380,17 +1406,20 @@ var LABEL={plants:'Plants',farmers:'Farmers',fields:'Fields',machines:'Machines'
 VIEW.data=function(){
   var h=head('Data','This pilot keeps everything in this browser, on this device. Nothing is sent to a server.');
   h+='<div class="note info"><b>Working as a team:</b> each person exports a backup and sends the file to the coordinator (WhatsApp or email works). The coordinator taps Import and merge: the newest version of each record wins, so nobody overwrites anybody. Export a backup at the end of every field day.</div>';
-  h+='<div class="card"><h2>Backup and merge</h2><div class="row-btns">'+btn('Export backup','dExport','','pri')+'<label class="btn">Import and merge<input type="file" accept=".json,application/json" data-chg="dImport" hidden></label></div></div>';
+  var bk=backupState();h+='<div class="card"><h2>Backup and merge</h2><p class="sub">'+(bk.n?'<span class="chip thin">'+esc(bk.txt)+'</span>':esc(bk.txt))+'</p><div class="row-btns">'+btn('Export backup','dExport','','pri')+'<label class="btn">Import and merge<input type="file" accept=".json,application/json" data-chg="dImport" hidden></label></div></div>';
   h+='<div class="card"><h2>Spreadsheet exports (CSV)</h2><div class="row-btns">'+F.TABLES.filter(function(t){return t!=='routes';}).map(function(t){return btn(LABEL[t]+' ('+F.all(t).length+')','dCsv','data-t="'+t+'"','sm');}).join('')+'</div></div>';
   h+='<div class="card"><h2>Sample data</h2><p class="sub">Loads a made-up plant with farmers, fields, machines and a few days of history so you can try every screen. All names and numbers are fictional.</p><div class="row-btns">'+btn('Load sample data','sample')+(window.VJW?btn('Load Vijayawada machines and operators','seed'):'')+btn('Erase everything on this device','dWipe','','warn')+'</div></div>'+previewNote();
   return h;
 };
+function xlText(v){v=String(v==null?'':v);return /^\d{6,}$/.test(v)?'="'+v+'"':v;}
+function backupState(){var lb=F.lastBackup(),n=0;F.TABLES.forEach(function(t){F.all(t).forEach(function(r){if((r._u||0)>Math.max(lb,1))n++;});});
+  return {n:n,lb:lb,txt:n?(n+' record'+(n===1?'':'s')+' changed since '+(lb?'the last backup ('+fmtDate(new Date(lb).toISOString().slice(0,10))+')':'you started, and no backup yet')):(lb?'Backed up. Nothing changed since.':'Nothing to back up yet.')};}
 function exportCsv(t){
   var recs=F.all(t),keys=[];
   recs.forEach(function(r){Object.keys(r).forEach(function(k){if(k[0]!=='_'&&keys.indexOf(k)<0)keys.push(k);});});
   var REF={plantId:'plants',farmerId:'farmers',fieldId:'fields',machineId:'machines',tractorId:'machines',operatorId:'operators',setId:'sets',yardId:'yards',baseId:'bases'};
   var cols=[];keys.forEach(function(k){cols.push(k);if(REF[k])cols.push(k.replace(/Id$/,'')+'Name');});
-  var rows=[cols].concat(recs.map(function(r){var o=[];keys.forEach(function(k){var v=r[k];o.push(v&&typeof v==='object'?JSON.stringify(v):v);
+  var rows=[cols].concat(recs.map(function(r){var o=[];keys.forEach(function(k){var v=r[k];o.push(v&&typeof v==='object'?JSON.stringify(v):k==='accNo'?xlText(v):v);
     if(REF[k]){var x=F.get(REF[k],v);o.push(!x?'':REF[k]==='fields'?fLabel(x):REF[k]==='machines'?x.code:x.name);}});return o;}));
   F.download('feedstock-'+t+'-'+today()+'.csv','﻿'+F.csv(rows),'text/csv');
 }
@@ -1398,6 +1427,8 @@ function exportCsv(t){
 /* ---------- actions ---------- */
 var ACT={
   go:function(d){location.hash=d.tab;},
+  goPay:function(){ui.sub.bales='farmer';location.hash='bales';if(ui.tab==='bales')render();},
+  hOk:function(d){var f=F.get('fields',d.id);if(f){f.harvestSure='Confirmed';F.put('fields',f);render();F.toast('Harvest date confirmed');}},
   edit:function(d){if(d.id){view(d.t,d.id);return;}var def={};if(d.farmer)def.farmerId=d.farmer;if(d.amount)def.amount=num(d.amount);edit(d.t,null,def);},
   newField:function(d){if(!F.plant()){F.toast('Add a CBG plant first');return;}editField(null,d.farmer?{farmerId:d.farmer}:null);},
   editField:function(d){viewField(d.id);},
@@ -1406,8 +1437,8 @@ var ACT={
   rDay:function(d){ui.routeDate=F.addDays(ui.routeDate,+d.n);render();},
   rAuto:function(){
     var r=routeFor(ui.routeDate,true);
-    function go(){var left=autoPlan(ui.routeDate);render();
-      F.toast(left?left+' ready fields did not fit in the shift. Add a set or push them a day.':'All ready fields planned');}
+    function go(){var left=autoPlan(ui.routeDate),sk=autoPlan.skipped.length?' '+autoPlan.skipped.join(', ')+' left out: machine under maintenance.':'';render();
+      F.toast((left?left+' ready field'+(left===1?'':'s')+' did not fit. Add a set or push to the next day.':'All ready fields planned.')+sk);}
     if(r.stops.length)F.confirmBox('Replace the current plan for this day?',go,'Replace');else go();
   },
   rAdd:function(d){var r=routeFor(ui.routeDate,true);r.stops.push({setId:ui.addSet,fieldId:d.id});F.put('routes',r);render();},
@@ -1433,7 +1464,7 @@ var ACT={
       validate:function(v){if(num(v.receivedBales)>tripBales(t))return 'Bales received cannot be more than the '+fmt(tripBales(t),0)+' loaded';
         if(has(v.grossKg)&&has(v.tareKg)&&num(v.tareKg)>=num(v.grossKg))return 'Tare must be below gross weight';},
       onSave:function(v){F.put('trips',Object.assign({},t,v,{status:'Delivered'}));render();F.toast(plantBound?'Delivered':'Unloaded at the yard');}});},
-  payCsv:function(){var rows=[['Farmer','Village','Phone','Account holder','Account number','IFSC','Bank','Branch','UPI','Bales','Payable','Paid','Balance to transfer']].concat(farmerDues().map(function(x){var a=x.fa;return [a.name,a.village,a.phone,a.accName||a.name,a.accNo,a.ifsc,a.bank,a.branch,a.upi,x.bales,Math.round(x.due),Math.round(x.paid),Math.round(x.due-x.paid)];}));
+  payCsv:function(){var rows=[['Farmer','Village','Phone','Account holder','Account number','IFSC','Bank','Branch','UPI','Bales','Payable','Paid','Balance to transfer']].concat(farmerDues().map(function(x){var a=x.fa;return [a.name,a.village,a.phone,a.accName||a.name,xlText(a.accNo),a.ifsc,a.bank,a.branch,a.upi,x.bales,Math.round(x.due),Math.round(x.paid),Math.round(x.due-x.paid)];}));
     F.download('farmer-payout-sheet-'+today()+'.csv','\uFEFF'+F.csv(rows),'text/csv');},
   bCreate:function(){
     var p=F.plant(),billed=billedTripIds(),ts=F.mine('trips').filter(function(t){return t.status==='Delivered'&&toPlant(t)&&!billed[t.id]&&ui.billSel[t.id]!==false;});
@@ -1447,7 +1478,7 @@ var ACT={
     if(F.all('plants').length)F.confirmBox('Add the sample plant alongside your existing data?',go,'Add');else go();
   },
   seed:function(){var s=window.VJW&&window.VJW();if(!s)return;var n=F.mergeIn(s);F.setPlant(s.plants[0].id);location.hash='machines';render();F.toast(n?'Vijayawada machines and operators loaded':'Vijayawada data was already loaded');},
-  dExport:function(){F.download('feedstock-backup-'+today()+'.json',JSON.stringify(F.raw()),'application/json');},
+  dExport:function(){F.markBackup();F.download('feedstock-backup-'+today()+'.json',JSON.stringify(F.raw()),'application/json');render();},
   dCsv:function(d){exportCsv(d.t);},
   dWipe:function(){F.confirmBox('Erase all feedstock data on this device? Export a backup first if you need it.',function(){F.replaceAll(null);render();F.toast('Erased');},'Erase everything');}
 };
@@ -1474,7 +1505,8 @@ function render(){
   memo=null;F.killMaps();
   var ps=F.all('plants'),sel=$('#plantSel');
   sel.innerHTML=ps.length?ps.map(function(p){return '<option value="'+p.id+'"'+(p.id===F.plantId()?' selected':'')+'>'+esc(p.name)+'</option>';}).join(''):'<option>No plant yet</option>';
-  $('#tabs').innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[t[0]]+'"/></svg>'+t[1]+'</a>';}).join('');
+  var bd={},td=today();if(F.plant()){bd.jobs=F.mine('jobs').filter(function(j){return j.status==='In progress'||(j.status==='Planned'&&j.date<=td);}).length;bd.transport=F.mine('trips').filter(function(x){return x.status!=='Delivered';}).length;}
+  $('#tabs').innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[t[0]]+'"/></svg>'+t[1]+(bd[t[0]]?'<span class="badge" title="Open">'+bd[t[0]]+'</span>':'')+'</a>';}).join('');
   var on=$('#tabs a.on');if(on&&on.scrollIntoView&&window.innerWidth<960)on.scrollIntoView({block:'nearest',inline:'center'});
   var need=['dash','plants','data'].indexOf(ui.tab)<0&&!F.plant();
   $('#view').innerHTML=need?head('Add a CBG plant first','Farms, machines and routes all hang off a plant.',btn('Add CBG plant','edit','data-t="plants"','pri')):VIEW[ui.tab]();
@@ -1504,67 +1536,111 @@ window.App={start:start,render:render,_t:{autoPlan:autoPlan,timeline:timeline,ro
 
 </script>
 <script>
-/* Fictional sample data so every screen can be tried. Dates are relative to today. */
+/* Fictional sample data: a 900 t order about half delivered. Dates are relative to today, numbers are generated from a fixed seed so they are the same every time. */
 window.SAMPLE=function(){
-  var F=FS,t=F.today(),D=function(n){return F.addDays(t,n);},now=Date.now(),P='smp_plant';
+  var F=FS,t=F.today(),D=function(n){return F.addDays(t,n);},P='smp_plant';
   function R(o){o._u=1;return o;}
+  var seed=20261;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  function between(a,b){return a+rnd()*(b-a);}
+  function q(n){return Math.round(n*4)/4;}
+  function hm(min){min=Math.round(min/15)*15;return F.pad(Math.floor(min/60))+':'+F.pad(min%60);}
   var base=[30.2458,75.8421];
   var d={plants:[R({id:P,name:'Sample CBG Plant',location:'Sangrur, Punjab (sample)',lat:base[0],lng:base[1],orderRef:'SMP-PO-001',feedstock:'Paddy straw',
-    orderQty:2500,saleRate:2400,orderStart:D(-20),orderEnd:D(70),baleKg:350,farmerRate:100,farmerRateSmall:75,dryDays:1,contact:'Plant stores (sample)'})],
+    orderQty:900,saleRate:2400,orderStart:D(-24),orderEnd:D(26),baleKg:350,farmerRate:100,farmerRateSmall:75,dryDays:1,contact:'Plant stores (sample)'})],
     farmers:[],fields:[],machines:[],operators:[],sets:[],diesel:[],routes:[],jobs:[],maint:[],trips:[],bills:[],payments:[],yards:[],bases:[]};
-  // [farmer, village, acres, harvest offset, bearing deg, km from plant, confirmed]
-  var rows=[['Gurpreet S.','Khurana',6.5,-5,20,3.2,1],['Harjit K.','Khurana',4,-5,35,3.9,1],['Baldev R.','Mangwal',9,-4,80,5.1,1],
-    ['Sukhdev M.','Mangwal',5.5,-2,95,5.8,1],['Jasbir T.','Bhindran',7,-2,140,4.4,1],['Manjit D.','Bhindran',3.5,-1,150,5.0,1],
-    ['Paramjit G.','Kalaudi',8,-1,200,6.3,0],['Ranjit B.','Kalaudi',6,0,215,7.1,1],['Amrik L.','Ubhawal',10,0,260,3.6,0],
-    ['Kuldeep N.','Ubhawal',4.5,1,275,4.2,0],['Nirmal C.','Balian',12,2,310,6.8,0],['Darshan P.','Balian',5,3,330,7.5,0],
-    ['Avtar J.','Khurana',7.5,5,10,4.6,0],['Balwinder H.','Mangwal',6,7,70,6.2,0]];
-  rows.forEach(function(r,i){
-    var br=r[4]*Math.PI/180,lat=base[0]+r[5]*Math.cos(br)/110.54,lng=base[1]+r[5]*Math.sin(br)/(111.32*Math.cos(base[0]*Math.PI/180));
-    var side=Math.sqrt(r[2]*4046.86),w=side*1.3,h=side/1.3,dy=h/2/110540,dx=w/2/(111320*Math.cos(lat*Math.PI/180));
-    function p(a,b){return [+(lat+a*dy).toFixed(6),+(lng+b*dx).toFixed(6)];}
-    d.farmers.push(R({id:'smp_fa'+i,plantId:P,name:r[0],phone:'90000 000'+F.pad(i+1),village:r[1],accName:i%4===3?'':r[0],accNo:i%4===3?'':'10000000'+F.pad(i+1),ifsc:i%4===3?'':'SMPL0000001',bank:i%4===3?'':'Sample Bank',branch:i%4===3?'':r[1]}));
-    d.fields.push(R({id:'smp_f'+i,plantId:P,farmerId:'smp_fa'+i,name:'Plot '+(i+1),crop:'Paddy straw',acres:r[2],harvestDate:D(r[3]),harvestSure:r[6]?'Confirmed':'Tentative',state:'Active',
-      lat:+lat.toFixed(6),lng:+lng.toFixed(6),boundary:[p(-1,-1),p(-1,1),p(1,1),p(1,-1)]}));
-  });
+
+  /* ---- 60 farmers and fields around 8 villages ---- */
+  var first=['Gurpreet','Harjit','Baldev','Sukhdev','Jasbir','Manjit','Paramjit','Ranjit','Amrik','Kuldeep','Nirmal','Darshan','Avtar','Balwinder','Hardeep','Jagtar','Karnail','Lakhwinder','Mohinder','Resham'];
+  var last=['S.','K.','R.','M.','T.','D.','G.','B.','L.','N.','C.','P.','J.','H.'];
+  var vill=[['Khurana',25,3.4],['Mangwal',85,5.2],['Bhindran',145,4.6],['Kalaudi',205,6.4],['Ubhawal',265,3.8],['Balian',320,6.9],['Sohian',55,7.6],['Gharachon',175,8.1]];
+  var NF=60,DONE=38; /* fields 0..37 are baled, 38 and 39 are being worked today, the rest are upcoming */
+  function bakeDay(i){return i<36?-(19-Math.floor(i/2)):-1;} /* two fields a day, one per set */
+  for(var i=0;i<NF;i++){
+    var v=vill[i%vill.length],br=(v[1]+between(-14,14))*Math.PI/180,km=v[2]+between(-0.9,0.9);
+    var lat=base[0]+km*Math.cos(br)/110.54,lng=base[1]+km*Math.sin(br)/(111.32*Math.cos(base[0]*Math.PI/180));
+    var acres=q(between(4.5,9));
+    var side=Math.sqrt(acres*4046.86),w=side*1.3,h=side/1.3,dy=h/2/110540,dx=w/2/(111320*Math.cos(lat*Math.PI/180));
+    var pt=(function(lat,lng,dy,dx){return function(a,b){return [+(lat+a*dy).toFixed(6),+(lng+b*dx).toFixed(6)];};})(lat,lng,dy,dx);
+    var name=first[i%first.length]+' '+last[(i*5+Math.floor(i/first.length))%last.length],noBank=i%7===3;
+    var hv=i<DONE?bakeDay(i)-2:i<40?-2:Math.floor((i-40)*0.65)-1; /* harvest offset in days */
+    d.farmers.push(R({id:'smp_fa'+i,plantId:P,name:name,phone:'90000 0'+(1000+i).toString().slice(1)+'0',village:v[0],accName:noBank?'':name,accNo:noBank?'':'1000000'+(1000+i),ifsc:noBank?'':'SMPL0000001',bank:noBank?'':'Sample Bank',branch:noBank?'':v[0]}));
+    d.fields.push(R({id:'smp_f'+i,plantId:P,farmerId:'smp_fa'+i,name:'Plot '+(i+1),crop:'Paddy straw',acres:acres,harvestDate:D(hv),harvestSure:i<44||i%3===0?'Confirmed':'Tentative',state:'Active',
+      lat:+lat.toFixed(6),lng:+lng.toFixed(6),boundary:[pt(-1,-1),pt(-1,1),pt(1,1),pt(1,-1)]}));
+  }
+
+  /* ---- fleet ---- */
   [['Sample Operator 1','Operator'],['Sample Operator 2','Operator'],['Sample Operator 3','Operator'],['Sample Operator 4','Operator'],['Sample Driver 1','Driver']].forEach(function(o,i){
-    d.operators.push(R({id:'smp_o'+i,name:o[0],role:o[1],phone:'90000 001'+F.pad(i+1),licenceNo:'SMP-DL-'+(100+i),licenceExpiry:D(i===2?12:400)}));});
+    d.operators.push(R({id:'smp_o'+i,name:o[0],role:o[1],phone:'90000 001'+F.pad(i+1),licenceNo:'SMP-DL-'+(100+i),licenceExpiry:D(i===2?12:400),wage:o[1]==='Driver'?900:1100}));});
   // [code,type,make,model,reg,tractor,operator,hourMeter,serviceEvery]
   [['TR-01','Tractor','Sample Make','55 HP','XX00AA0001','',0,1840,250],['TR-02','Tractor','Sample Make','50 HP','XX00AA0002','',1,2210,250],
    ['TR-03','Tractor','Sample Make','55 HP','XX00AA0003','',2,960,250],['TR-04','Tractor','Sample Make','50 HP','XX00AA0004','',3,1415,250],
    ['SL-01','Slasher','Sample Make','7 ft rotary','',1,1,0,0],['RK-01','Raker','Sample Make','8 wheel','',1,1,0,0],
-   ['BL-01','Baler','Sample Make','Round 120','',0,0,412,100],['RK-02','Raker','Sample Make','8 wheel','',3,3,0,0],['BL-02','Baler','Sample Make','Round 120','',2,2,388,100]].forEach(function(m,i){
+   ['BL-01','Baler','Sample Make','Round 120','',0,0,468,100],['RK-02','Raker','Sample Make','8 wheel','',3,3,0,0],['BL-02','Baler','Sample Make','Round 120','',2,2,441,100]].forEach(function(m,i){
     d.machines.push(R({id:'smp_m'+i,code:m[0],type:m[1],make:m[2],model:m[3],regNo:m[4],tractorId:m[5]===''?'':'smp_m'+m[5],operatorId:'smp_o'+m[6],hourMeter:m[7]||'',serviceEvery:m[8]||'',
       baleSize:m[1]==='Baler'?'Large (350-400 kg)':'',ownership:i===3||i===8?'Hired':'Owned',vendor:i===3||i===8?'Sample Agri Services':'',plantId:P,status:'Available'}));});
-  d.bases.push(R({id:'smp_b0',plantId:P,name:'Sample Equipment Base',location:'Mandi shed (sample)',lat:+(base[0]-0.014).toFixed(6),lng:+(base[1]+0.022).toFixed(6),caretaker:'Sample Watchman',phone:'90000 00301'}));
+  d.bases.push(R({id:'smp_b0',plantId:P,name:'Sample Equipment Base',location:'Mandi shed (sample)',lat:+(base[0]-0.014).toFixed(6),lng:+(base[1]+0.022).toFixed(6),caretaker:'Sample Watchman',phone:'90000 00301',rent:6000}));
   d.sets.push(R({id:'smp_s0',plantId:P,name:'Set A',machineIds:['smp_m0','smp_m1','smp_m4','smp_m5','smp_m6'],operatorId:'smp_o0',acresPerHour:2.2,shiftStart:'06:00',shiftHours:10,baseId:'smp_b0'}));
   d.sets.push(R({id:'smp_s1',plantId:P,name:'Set B',machineIds:['smp_m2','smp_m3','smp_m7','smp_m8'],operatorId:'smp_o2',acresPerHour:1.8,shiftStart:'06:30',shiftHours:10,baseId:'smp_b0'}));
-  // history: fields 0..3 baled over the last three days; field 4 in progress today
-  var n=0;
-  function job(day,fi,mi,op,st,en,hrs,bales,status){var f=d.fields[fi],m=d.machines[mi];
-    d.jobs.push(R({id:'smp_j'+(n++),no:'JC-SMP-'+F.pad(n),plantId:P,date:D(day),fieldId:f.id,setId:mi>=7||mi===2||mi===3?'smp_s1':'smp_s0',machineId:m.id,operatorId:m.operatorId,operation:op,
-      status:status||'Done',plannedStart:st,plannedHours:hrs,startTime:st,endTime:status==='In progress'?'':en,hours:status==='In progress'?'':hrs,acresDone:status==='In progress'?'':f.acres,bales:bales||''}));}
-  job(-3,0,4,'Slashing','06:15','08:30',2.25);job(-3,0,5,'Raking','08:00','09:45',1.75);job(-3,0,6,'Baling','09:15','12:15',3,128);
-  job(-3,1,7,'Raking','06:45','08:15',1.5);job(-3,1,8,'Baling','08:15','10:30',2.25,76);
-  job(-2,2,4,'Slashing','06:30','09:45',3.25);job(-2,2,5,'Raking','08:30','11:00',2.5);job(-2,2,6,'Baling','10:00','14:15',4.25,181);
-  job(-1,3,7,'Raking','06:45','08:45',2);job(-1,3,8,'Baling','08:45','12:00',3.25,104);
-  job(0,4,4,'Slashing','06:15','09:15',3);job(0,4,6,'Baling','09:30','',3.25,0,'In progress');
-  [[-3,0,62,1832],[-3,2,48,953],[-2,0,70,1836],[-1,2,55,957],[0,1,45,2204]].forEach(function(x,i){
-    d.diesel.push(R({id:'smp_d'+i,plantId:P,date:D(x[0]),machineId:'smp_m'+x[1],litres:x[2],rate:88.5,hourMeter:x[3],source:i%2?'Bowser':'Fuel station',filledBy:'Sample Supervisor',billNo:'SMP-'+(500+i)}));});
-  [[-12,6,'Service','Full service',1,'nos',4200,3],[-3,6,'Consumable','Net wrap roll',1,'rolls',7800,0],[-2,6,'Consumable','Net wrap roll',1,'rolls',7800,0],[-1,8,'Consumable','Net wrap roll',1,'rolls',7800,0],
-   [-2,4,'Spare replaced','Blades',4,'nos',2600,1.5],[-1,7,'Spare replaced','Tine springs',6,'nos',900,0.5],[-1,8,'Breakdown repair','Pickup tines',5,'nos',1500,2]].forEach(function(x,i){
-    d.maint.push(R({id:'smp_x'+i,date:D(x[0]),machineId:'smp_m'+x[1],kind:x[2],item:x[3],qty:x[4],unit:x[5],cost:x[6],downtimeHrs:x[7]||'',doneBy:'Sample Supervisor'}));});
-  d.yards.push(R({id:'smp_y0',plantId:P,name:'Sample Dump Yard',location:'Khurana road (sample)',lat:+(base[0]+0.018).toFixed(6),lng:+(base[1]+0.012).toFixed(6),caretaker:'Sample Caretaker',phone:'90000 00201',capacity:600}));
-  d.trips.push(R({id:'smp_t0',no:'TR-SMP-01',plantId:P,date:D(-2),leg:'First mile',yardId:'smp_y0',status:'Delivered',vehicleNo:'XX00TR0101',vehicleType:'Tractor trolley',driver:'Sample Driver 1',driverPhone:'90000 00105',
-    pickups:[{fieldId:'smp_f0',bales:128}],dispatchTime:'15:15',arrivalTime:'16:00',receivedBales:128,freight:2400}));
-  d.trips.push(R({id:'smp_t1',no:'TR-SMP-02',plantId:P,date:D(-2),leg:'First mile',yardId:'smp_y0',status:'Delivered',vehicleNo:'XX00TR0102',vehicleType:'Tractor trolley',driver:'Sample Driver 2',
-    pickups:[{fieldId:'smp_f1',bales:40}],dispatchTime:'16:30',arrivalTime:'17:15',receivedBales:40,freight:900}));
-  d.trips.push(R({id:'smp_t3',no:'TR-SMP-03',plantId:P,date:D(-1),leg:'Second mile',yardId:'smp_y0',yardBales:60,pickups:[],status:'Delivered',vehicleNo:'XX00TK0301',vehicleType:'Truck',driver:'Plant Driver (sample)',
-    dispatchTime:'11:30',arrivalTime:'12:45',receivedBales:60,grossKg:26480,tareKg:5600,slipNo:'WB-SMP-11',freight:3200}));
-  d.trips.push(R({id:'smp_t4',no:'TR-SMP-04',plantId:P,date:D(-1),leg:'Direct',status:'Delivered',vehicleNo:'XX00TK0302',vehicleType:'Truck',driver:'Plant Driver 2 (sample)',
-    pickups:[{fieldId:'smp_f2',bales:47}],dispatchTime:'14:00',arrivalTime:'15:00',receivedBales:47,freight:2600}));
-  d.trips.push(R({id:'smp_t2',no:'TR-SMP-05',plantId:P,date:D(0),leg:'First mile',yardId:'smp_y0',status:'In transit',vehicleNo:'XX00TR0101',vehicleType:'Tractor trolley',driver:'Sample Driver 1',driverPhone:'90000 00105',
-    pickups:[{fieldId:'smp_f2',bales:62}],dispatchTime:'10:15'}));
-  d.payments.push(R({id:'smp_p0',plantId:P,farmerId:'smp_fa0',date:D(-1),amount:5000,mode:'Bank transfer',ref:'SMP-UPI-1'}));
+  d.yards.push(R({id:'smp_y0',plantId:P,name:'Sample Dump Yard',location:'Khurana road (sample)',lat:+(base[0]+0.018).toFixed(6),lng:+(base[1]+0.012).toFixed(6),caretaker:'Sample Caretaker',phone:'90000 00201',capacity:600,rent:8000}));
+
+  /* ---- job cards: Set A slashes, rakes and bales; Set B rakes and bales ---- */
+  var jn=0,made={},wrapUse={smp_m6:0,smp_m8:0};
+  function job(day,fi,mi,op,startMin,hrs,bales,status){var f=d.fields[fi],m=d.machines[mi],done=!status;
+    d.jobs.push(R({id:'smp_j'+(jn++),no:'JC-SMP-'+(1000+jn).toString().slice(1),plantId:P,date:D(day),fieldId:f.id,setId:mi===7||mi===8?'smp_s1':'smp_s0',machineId:m.id,operatorId:m.operatorId,operation:op,
+      status:status||'Done',plannedStart:hm(startMin),plannedHours:hrs,startTime:status==='Planned'?'':hm(startMin),endTime:done?hm(startMin+hrs*60):'',hours:done?hrs:'',acresDone:done?f.acres:'',bales:done&&bales?bales:''}));}
+  for(i=0;i<DONE;i++){
+    var f=d.fields[i],day=bakeDay(i),A=i%2===0,bales=Math.round(f.acres*between(6.3,7.1));made[i]=bales;
+    if(A){job(day,i,4,'Slashing',375,q(f.acres/2.6));job(day,i,5,'Raking',465,q(f.acres/3.4));job(day,i,6,'Baling',540,q(f.acres/2.1),bales);wrapUse.smp_m6+=bales;}
+    else{job(day,i,7,'Raking',405,q(f.acres/3.2));job(day,i,8,'Baling',495,q(f.acres/1.9),bales);wrapUse.smp_m8+=bales;}
+  }
+  job(0,38,4,'Slashing',375,q(d.fields[38].acres/2.6));job(0,38,5,'Raking',465,q(d.fields[38].acres/3.4));job(0,38,6,'Baling',540,q(d.fields[38].acres/2.1),0,'In progress');
+  job(0,39,7,'Raking',405,q(d.fields[39].acres/3.2),0,'In progress');job(0,39,8,'Baling',495,q(d.fields[39].acres/1.9),0,'Planned');
+  /* tomorrow's route is already planned for three ready fields */
+  d.routes.push(R({id:'r_'+P+'_'+D(1),plantId:P,date:D(1),stops:[{setId:'smp_s0',fieldId:'smp_f40'},{setId:'smp_s0',fieldId:'smp_f42'},{setId:'smp_s1',fieldId:'smp_f41'}]}));
+
+  /* ---- transport: first mile to the yard the day after baling, trucks to the plant, a few direct loads ---- */
+  var tn=0,stock=0,deliveredT=0,arrive={},toPlant=[];
+  function trip(o){tn++;o.id='smp_t'+tn;o.no='TR-SMP-'+(1000+tn).toString().slice(1);o.plantId=P;d.trips.push(R(o));return o;}
+  function truck(day,bales,transit){
+    var net=Math.round(bales*between(344,362)/10)*10,o={date:D(day),leg:'Second mile',yardId:'smp_y0',yardBales:bales,pickups:[],vehicleNo:'XX00TK03'+F.pad(1+tn%4),vehicleType:'Truck',driver:'Plant Driver '+(1+tn%3)+' (sample)',dispatchTime:hm(between(540,840))};
+    if(transit)o.status='In transit';else{o.status='Delivered';o.arrivalTime=hm(F.hmToMin(o.dispatchTime)+75);o.receivedBales=bales;o.tareKg=5600;o.grossKg=5600+net;o.slipNo='WB-SMP-'+(100+tn);o.freight=3200;deliveredT+=net/1000;toPlant.push(o);}
+    stock-=bales;return trip(o);}
+  for(var day2=-19;day2<=-1;day2++){
+    for(i=0;i<DONE;i++){
+      if(bakeDay(i)+1!==day2)continue;
+      var share=i>=36?0:i===30?0.5:i>=34?0.6:1,n=Math.round(made[i]*share);if(!n)continue;
+      if(i%9===4){var net=Math.round(n*between(344,362)/10)*10; /* straight to the plant */
+        toPlant.push(trip({date:D(day2),leg:'Direct',status:'Delivered',vehicleNo:'XX00TK0302',vehicleType:'Truck',driver:'Plant Driver 2 (sample)',pickups:[{fieldId:'smp_f'+i,bales:n}],dispatchTime:'14:00',arrivalTime:'15:15',receivedBales:n,tareKg:5600,grossKg:5600+net,slipNo:'WB-SMP-'+(100+tn),freight:2600}));
+        deliveredT+=net/1000;}
+      else{trip({date:D(day2),leg:'First mile',yardId:'smp_y0',status:'Delivered',vehicleNo:'XX00TR010'+(1+i%2),vehicleType:'Tractor trolley',driver:'Sample Driver '+(1+i%2),driverPhone:'90000 00105',pickups:[{fieldId:'smp_f'+i,bales:n}],dispatchTime:hm(between(600,900)),arrivalTime:'',receivedBales:n,freight:n*18});
+        d.trips[d.trips.length-1].arrivalTime=hm(F.hmToMin(d.trips[d.trips.length-1].dispatchTime)+45);stock+=n;}
+    }
+    while(stock>=60&&deliveredT<410&&d.trips.filter(function(x){return x.date===D(day2)&&x.leg==='Second mile';}).length<3)truck(day2,60);
+  }
+  truck(0,60,true);
+  trip({date:D(0),leg:'First mile',yardId:'smp_y0',status:'In transit',vehicleNo:'XX00TR0101',vehicleType:'Tractor trolley',driver:'Sample Driver 1',driverPhone:'90000 00105',pickups:[{fieldId:'smp_f36',bales:Math.round(made[36]*0.5)}],dispatchTime:'10:15'});
+
+  /* ---- plant bills: first lot paid, second invoiced, the rest still to bill ---- */
+  function bill(no,from,to,status,day){var ts=toPlant.filter(function(x){return x.date>=D(from)&&x.date<=D(to);});if(!ts.length)return;
+    var tonnes=Math.round(ts.reduce(function(a,x){return a+(x.grossKg-x.tareKg)/1000;},0)*100)/100;
+    d.bills.push(R({id:'smp_b'+no,no:'BL-SMP-0'+no,plantId:P,date:D(day),status:status,tripIds:ts.map(function(x){return x.id;}),bales:ts.reduce(function(a,x){return a+x.receivedBales;},0),tonnes:tonnes,rate:2400,amount:Math.round(tonnes*2400)}));}
+  bill(1,-19,-13,'Paid',-12);bill(2,-12,-6,'Invoiced',-5);
+
+  /* ---- farmer payouts: fields baled more than a week ago are paid by transfer, unless bank details are missing ---- */
+  var pn=0;
+  for(i=0;i<DONE;i++){if(bakeDay(i)>-8||i%7===3)continue;
+    d.payments.push(R({id:'smp_p'+(pn++),plantId:P,farmerId:'smp_fa'+i,date:D(bakeDay(i)+4),amount:i===20?Math.round(made[i]*50):made[i]*100,mode:'Bank transfer',ref:'SMP-NEFT-'+(200+pn)}));}
+
+  /* ---- diesel every other day per tractor; net wrap, services and spares ---- */
+  var dn=0,meter=[1840,2210,960,1415];
+  for(day2=-20;day2<=0;day2+=2){for(i=0;i<4;i++){var l=Math.round(between(42,68));
+    d.diesel.push(R({id:'smp_d'+(dn++),plantId:P,date:D(day2),machineId:'smp_m'+i,litres:l,rate:88.5,hourMeter:meter[i]-Math.round((0-day2)*7.5),source:dn%3?'Fuel station':'Bowser',filledBy:'Sample Supervisor',billNo:'SMP-'+(500+dn)}));}}
+  var xn=0;function mt(day,mi,kind,item,qty,unit,cost,down){d.maint.push(R({id:'smp_x'+(xn++),date:D(day),machineId:'smp_m'+mi,kind:kind,item:item,qty:qty,unit:unit,cost:cost,downtimeHrs:down||'',doneBy:'Sample Supervisor'}));}
+  ['smp_m6','smp_m8'].forEach(function(id,k){var rolls=Math.ceil(wrapUse[id]/150);for(var r=0;r<rolls;r++)mt(-19+Math.round(r*18/rolls),k?8:6,'Consumable','Net wrap roll',1,'rolls',7800);});
+  mt(-22,6,'Service','Full service',1,'nos',4200,3);mt(-22,8,'Service','Full service',1,'nos',4200,3);mt(-9,6,'Service','Oil and filter',1,'nos',2600,2);
+  mt(-16,4,'Spare replaced','Blades',4,'nos',2600,1.5);mt(-6,4,'Spare replaced','Blades',4,'nos',2600,1.5);
+  mt(-14,5,'Spare replaced','Tine springs',6,'nos',900,0.5);mt(-5,7,'Spare replaced','Tine springs',8,'nos',1200,0.75);
+  mt(-11,8,'Breakdown repair','Pickup tines',5,'nos',1500,2);mt(-3,6,'Breakdown repair','Belt',1,'nos',5400,3.5);
   return d;
 };
 

@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buyofuel Feedstock - CBG feedstock aggregation</title>
+<meta name="claude:search" content="Buyofuel Feedstock is an internal operations app for collecting crop residue bales for compressed biogas plants. You register farmers and fields, plan harvest dates, manage tractors, balers and operators, route machine sets day by day, log job cards, diesel and maintenance, count bales and track transport and billing. Blue Buyofuel header with tabs; also called a feedstock aggregation or baling operations tracker.">
+<meta name="description" content="Buyofuel internal pilot: farm capture, harvest planning, machine routing, job cards, maintenance, bale count and transport for CBG feedstock.">
+<meta name="theme-color" content="#1A75DA">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var t;try{t=localStorage.getItem('bof.theme');}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>.leaflet-control-layers{display:none}</style>
+<style>
+:root{
+  /* Buyofuel brand: blue #1A75DA, tint #E9EFF9, near-black headings.
+     Headings ask for Cerebri Sans Heavy (licensed, not bundled) and fall back to Open Sans 800. */
+  --ground:#12233A; --brand:#1A75DA; --brand-dark:#155FB3; --brand-light:#34A4EE; --tint:#E9EFF9;
+  --bg:#F3F6FC; --card:#FFFFFF; --ink:#14181F; --soft:#586579; --rule:#D3DDEE; --dot:#E9EFF9;
+  --go:#12784A; --go-bg:#E2F3EA; --thin:#96650A; --thin-bg:#FBF0D5; --stop:#B3261E; --stop-bg:#FBE4E2;
+  --info-bg:#E9EFF9; --info-ink:#0E3F77; --note-ink:#5E4106; --stop-rule:#E9B9B5;
+  --shadow:0 1px 2px rgba(16,35,58,.05),0 2px 8px rgba(16,35,58,.04); --edge:rgba(16,35,58,.13);
+  --field:#FFFFFF; --alt:#F7FAFD; --seg:#DCE5F4; --link:#1A75DA; --top:#1A75DA; --go-solid:#12784A;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --body:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --head:"Cerebri Sans","Cerebri Sans Heavy","Open Sans",system-ui,sans-serif;
+}
+html[data-theme=dark]{color-scheme:dark;
+  --tint:#1A2A40; --bg:#0D131B; --card:#161F2B; --ink:#E8EEF6; --soft:#9DACC0; --rule:#2C3A4D; --dot:#223042;
+  --go:#6FD6A2; --go-bg:#11382A; --thin:#F0C267; --thin-bg:#3A2D0F; --stop:#FF8F86; --stop-bg:#43211F; --stop-rule:#6B302C;
+  --info-bg:#14304F; --info-ink:#9CCBFA; --note-ink:#F5DFA6;
+  --shadow:none; --edge:rgba(0,0,0,.5);
+  --field:#0F1722; --alt:#1B2634; --seg:#080C12; --link:#6FB4F6; --top:#0F2744;
+}
+html[data-theme=dark] #toast{background:#E8EEF6;color:#14181F}
+html[data-theme=dark] .seg a.on{box-shadow:none;background:#2C3A4D}
+.leaflet-container{color:#14181F}
+.leaflet-container a{color:#1A75DA}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* ---- shell ---- */
+.top{background:var(--top);color:#fff;position:sticky;top:0;z-index:1100;padding-top:env(safe-area-inset-top)}
+.top-row{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.brand{display:flex;flex-direction:column;gap:3px;min-width:0}
+.brand img{height:38px;width:auto;display:block}
+.brand small{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.85;white-space:nowrap}
+.plant-pick{margin-left:auto;min-width:0;display:flex;align-items:center;gap:6px}
+.plant-pick select{max-width:46vw;background:var(--brand-dark);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 10px;font-weight:600}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:7px;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;transition:background .15s}
+nav.tabs a:hover{background:rgba(255,255,255,.14)}
+.ico{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on,nav.tabs a.on:hover{background:#fff;color:var(--brand-dark);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.theme-btn{flex:none;background:var(--brand-dark);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;min-height:38px;padding:6px 10px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:14px 12px 90px}
+
+@media (min-width:960px){
+  body{display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+  .top{grid-row:1 / span 2;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+  .top-row{flex-direction:column;align-items:stretch;padding:18px 14px 12px}
+  .brand img{height:52px;align-self:flex-start}
+  .plant-pick{margin:0;flex-direction:column;align-items:stretch}
+  .plant-pick select{max-width:none;width:100%}
+  nav.tabs{flex-direction:column;overflow:visible;padding:4px 10px}
+  nav.tabs a{border-radius:9px;padding:9px 12px;gap:10px}
+  .ico{width:18px;height:18px}
+  .grid.four{grid-template-columns:repeat(4,1fr)}
+  main{grid-column:2;width:100%;padding:22px 24px 60px}
+}
+
+/* ---- pieces ---- */
+h1{font-family:var(--head);font-weight:800;font-size:24px;margin:0 0 2px;letter-spacing:-.01em;color:var(--ink)}
+h2{font-family:var(--head);font-weight:800;font-size:16px;margin:0 0 10px;color:var(--ink)}
+.sub{color:var(--soft);font-size:13.5px;margin:0 0 14px}
+.head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.head .grow{flex:1;min-width:180px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card.tight{padding:0;overflow:hidden}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-family:var(--head);font-weight:800;font-size:24px;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi span{font-size:11.5px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+.bar{height:10px;background:var(--dot);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;min-width:10px;background:linear-gradient(90deg,var(--brand),var(--brand-light));border-radius:99px}
+.bar.big{height:14px}
+.cols{display:grid;gap:12px}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr}.cols.wide-left{grid-template-columns:1.25fr 1fr}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 13px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;min-height:40px}
+.btn{transition:background .15s,border-color .15s,transform .05s}
+.btn:hover{border-color:var(--brand-light)}
+.btn:active{transform:translateY(1px)}
+.btn.pri:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+:focus-visible{outline:2px solid var(--brand-light);outline-offset:2px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(26,117,218,.35)}
+.btn.go{background:var(--go-solid);border-color:var(--go-solid);color:#fff}
+.btn.warn{color:var(--stop);border-color:var(--stop-rule)}
+.btn.sm{padding:5px 9px;min-height:32px;font-size:13px;border-radius:7px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row-btns{display:flex;gap:6px;flex-wrap:wrap}
+
+.seg{display:inline-flex;background:var(--seg);border-radius:9px;padding:3px;gap:2px;margin-bottom:12px;max-width:100%;overflow-x:auto}
+.seg a{padding:6px 12px;border-radius:7px;font-size:13.5px;font-weight:600;color:var(--soft);text-decoration:none;white-space:nowrap;cursor:pointer}
+.seg a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(16,35,58,.12)}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.tools input,.tools select{border:1px solid var(--rule);border-radius:9px;padding:8px 10px;background:var(--field);min-height:40px}
+.tools input[type=search]{flex:1;min-width:150px}
+
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--dot);color:var(--soft);white-space:nowrap}
+.chip.go{background:var(--go-bg);color:var(--go)}
+.chip.thin{background:var(--thin-bg);color:var(--thin)}
+.chip.stop{background:var(--stop-bg);color:var(--stop)}
+.chip.info{background:var(--info-bg);color:var(--info-ink)}
+
+.list{list-style:none;margin:0;padding:0}
+.list > li{padding:12px 16px;border-top:1px solid var(--dot);display:flex;gap:10px;align-items:flex-start}
+.list > li:first-child{border-top:0}
+.list .main{flex:1;min-width:0}
+.list .t{font-weight:650;font-weight:600}
+.list .m{color:var(--soft);font-size:13px;margin-top:2px}
+.list .side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.click{cursor:pointer}
+.click:hover{background:var(--alt)}
+.empty{padding:28px 16px;text-align:center;color:var(--soft);font-size:14px}
+
+.tbl-wrap{overflow-x:auto;background:linear-gradient(90deg,var(--card) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(270deg,var(--card) 30%,transparent) right/40px 100% no-repeat local,linear-gradient(90deg,var(--edge),transparent) left/12px 100% no-repeat scroll,linear-gradient(270deg,var(--edge),transparent) right/12px 100% no-repeat scroll}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 10px;text-align:left;border-top:1px solid var(--dot);white-space:nowrap}
+thead th{border-top:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);background:var(--alt)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.wrap{white-space:normal;min-width:160px}
+tfoot td{font-weight:700;background:var(--alt)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.muted{color:var(--soft)}
+.note{background:var(--thin-bg);color:var(--note-ink);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.note.info{background:var(--info-bg);color:var(--info-ink)}
+
+/* ---- map ---- */
+.map{height:340px;border-radius:10px;border:1px solid var(--rule);background:#DDE6EF;z-index:0}
+.map.tall{height:min(64vh,560px)}
+.map-off{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--soft);font-size:13.5px}
+.vtx{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.pin{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+/* ---- route ---- */
+.setbox{border:1px solid var(--rule);border-radius:14px;background:var(--card);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.setbox header{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--dot);flex-wrap:wrap}
+.setbox header b{font-size:15px}
+.swatch{width:12px;height:12px;border-radius:3px;flex:none}
+.stop-row{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--dot);align-items:flex-start}
+.stop-row:first-of-type{border-top:0}
+.stop-n{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.stop-time{font-family:var(--mono);font-size:12.5px;font-weight:600}
+.stop-ctl{flex:none;justify-content:flex-end;max-width:150px}
+@media (max-width:620px){.stop-row{flex-wrap:wrap}.stop-ctl{flex-basis:100%;max-width:none;justify-content:flex-start;padding-left:36px}}
+.travel{font-size:12px;color:var(--soft);padding:4px 14px 4px 50px;background:var(--alt);border-top:1px solid var(--dot)}
+.travel.base{font-weight:600;color:var(--ink)}
+
+/* ---- modal ---- */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.6);z-index:2000;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:94vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:rise .18s ease-out}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}.btn,nav.tabs a{transition:none}}
+@media (min-width:700px){.modal{align-items:center}.sheet{border-radius:16px}}
+.sheet header{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--dot)}
+.sheet header h2{margin:0;flex:1}
+.sheet .x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--soft);padding:4px 8px}
+.sheet form{display:flex;flex-direction:column;min-height:0}
+.sheet .body{padding:14px 16px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.sheet footer{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--dot)}
+.sheet footer .sp{flex:1}
+.f{grid-column:1 / -1;min-width:0}
+.f.half{grid-column:auto}
+.f > label{display:block;font-size:12.5px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--rule);border-radius:9px;padding:10px;background:var(--field);min-height:42px}
+.f textarea{min-height:70px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus,.tools input:focus{outline:2px solid var(--brand-light);outline-offset:0}
+.f .hint{font-size:12px;color:var(--soft);margin-top:4px}
+.view{display:block !important}
+.view dl{margin:0;display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:0}
+.view dt,.view dd{margin:0;padding:8px 0;border-top:1px solid var(--dot);font-size:14px}
+.view dt{color:var(--soft);font-weight:600;font-size:12.5px;padding-right:10px}
+.view dd{font-weight:600;overflow-wrap:anywhere}
+.view dl > :nth-child(-n+2){border-top:0}
+.view h3{font-family:var(--head);font-size:13px;margin:16px 0 2px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.view .map{height:230px;margin-top:10px}
+.f.sec{font-weight:700;font-size:13px;border-top:1px solid var(--dot);padding-top:12px;margin-top:2px}
+.f .checks{display:flex;flex-wrap:wrap;gap:6px}
+.f .checks label{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font-size:13.5px;font-weight:500;color:var(--ink);margin:0}
+.f .checks input{width:auto;min-height:0}
+.inline{display:flex;gap:8px;align-items:center}
+.inline > *{flex:1;min-width:0}
+.inline > .btn{flex:none}
+.pk-row{display:flex;gap:8px;margin-bottom:6px}
+.pk-row select{flex:1;min-width:0}
+.pk-row input{width:90px;flex:none}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ground);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;z-index:3000;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{.top,.row-btns,.tools,.seg,.btn{display:none !important}body{display:block;background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-row">
+    <div class="brand"><img src="data:image/png;base64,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" alt="Buyofuel: Sustainability through Green Fuels" width="114" height="38"><small>CBG feedstock pilot</small></div>
+    <div class="plant-pick"><select id="plantSel" aria-label="CBG plant"></select><button type="button" id="themeBtn" class="theme-btn"></button></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<main id="view"></main>
+<div id="modalRoot"></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>window.BOF_KEY='bof.feedstock.sampledemo';window.BOF_AUTOSAMPLE=true;</script>
+<script>
+/* Buyofuel Feedstock pilot: data store, helpers, forms, maps.
+   Everything lives in this browser's localStorage. Records carry _u (updated at)
+   and _del (tombstone) so two devices can merge exports without a server. */
+(function(){
+'use strict';
+
+var KEY=window.BOF_KEY||'bof.feedstock.v1';
+var TABLES=['plants','farmers','fields','machines','operators','sets','diesel','routes','jobs','maint','trips','bills','payments','yards','bases'];
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pad(n){return (n<10?'0':'')+n;}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function today(){return iso(new Date());}
+function addDays(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d);}
+function dayDiff(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);}
+function fmtDate(s,long){if(!s)return '';var d=new Date(s+'T12:00:00');if(isNaN(d))return s;
+  return d.toLocaleDateString('en-IN',long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});}
+/* Field time is logged to the nearest 15 minutes: nobody in a paddy field reads a clock to the minute. */
+var STEP=15;
+function roundQ(min){return Math.round(min/STEP)*STEP;}
+function qHM(m){m=Math.max(0,Math.min(1440-STEP,roundQ(m)));return pad(Math.floor(m/60))+':'+pad(m%60);}
+function nowHM(){var d=new Date();return qHM(d.getHours()*60+d.getMinutes());}
+function snapHM(s){var m=hmToMin(s);return (m==null||isNaN(m))?s:qHM(m);}
+function hmToMin(s){if(!s)return null;var p=String(s).split(':');return (+p[0])*60+(+p[1]||0);}
+function minToHM(m){m=roundQ(m);var h=Math.floor(m/60),x=m%60;return pad(h%24)+':'+pad(x)+(h>=24?' (+1d)':'');}
+function durTxt(min){min=Math.max(0,roundQ(min));if(min<60)return min+' min';var h=Math.floor(min/60),m=min%60;return h+' h'+(m?' '+m+' min':'');}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0;}
+function r1(n){return Math.round(n*10)/10;}
+function r2(n){return Math.round(n*100)/100;}
+function fmt(n,d){return (+n||0).toLocaleString('en-IN',{maximumFractionDigits:d==null?1:d});}
+function inr(n){return '₹'+Math.round(+n||0).toLocaleString('en-IN');}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function code(prefix){var d=new Date();return prefix+'-'+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();}
+function sum(a,f){var t=0;for(var i=0;i<a.length;i++)t+=num(f(a[i]));return t;}
+function by(k,desc){return function(a,b){var x=a[k]==null?'':a[k],y=b[k]==null?'':b[k];return (x<y?-1:x>y?1:0)*(desc?-1:1);};}
+
+/* ---------- geo ---------- */
+function hav(a,b){ // km between [lat,lng] pairs
+  var R=6371,toR=Math.PI/180,dl=(b[0]-a[0])*toR,dn=(b[1]-a[1])*toR;
+  var x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*toR)*Math.cos(b[0]*toR)*Math.sin(dn/2)*Math.sin(dn/2);
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+function polyAreaM2(pts){ // shoelace on a local flat projection, fine at field scale
+  if(!pts||pts.length<3)return 0;
+  var lat0=pts[0][0]*Math.PI/180,kx=111320*Math.cos(lat0),ky=110540,a=0;
+  for(var i=0;i<pts.length;i++){var p=pts[i],q=pts[(i+1)%pts.length];
+    a+=(p[1]*kx)*(q[0]*ky)-(q[1]*kx)*(p[0]*ky);}
+  return Math.abs(a)/2;
+}
+function polyAcres(pts){return polyAreaM2(pts)/4046.86;}
+function centroid(pts){if(!pts||!pts.length)return null;var a=0,b=0;pts.forEach(function(p){a+=p[0];b+=p[1];});return [a/pts.length,b/pts.length];}
+function gps(ok,fail){
+  if(!navigator.geolocation){toast('This device has no GPS access in the browser');if(fail)fail();return;}
+  toast('Getting GPS fix...');
+  navigator.geolocation.getCurrentPosition(function(p){ok([+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)],Math.round(p.coords.accuracy));},
+    function(e){toast(e.code===1?(EMBED?'GPS is switched off inside this Claude preview. It works once the app is on its own web address.':'GPS failed: location permission denied'):'GPS failed: no fix, try in the open');if(fail)fail();},
+    {enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+
+/* ---------- store ---------- */
+var db=load();
+function blank(){var d={meta:{plantId:'',v:1}};TABLES.forEach(function(t){d[t]=[];});return d;}
+function load(){
+  var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  var b=blank();if(!d)return b;
+  TABLES.forEach(function(t){if(Array.isArray(d[t]))b[t]=d[t];});
+  if(d.meta)b.meta=d.meta;
+  return b;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(db));}
+  catch(e){toast('Could not save: browser storage is full or blocked. Export a backup now.');}
+}
+function all(t){return db[t].filter(function(r){return !r._del;});}
+function get(t,id){if(!id)return null;for(var i=0;i<db[t].length;i++)if(db[t][i].id===id&&!db[t][i]._del)return db[t][i];return null;}
+function put(t,rec){
+  if(!rec.id)rec.id=uid();
+  rec._u=Date.now();
+  var i=db[t].findIndex(function(r){return r.id===rec.id;});
+  if(i>=0)db[t][i]=rec;else db[t].push(rec);
+  save();return rec;
+}
+function del(t,id){var r=db[t].find(function(x){return x.id===id;});if(r){r._del=true;r._u=Date.now();save();}}
+function mergeIn(incoming){ // newest record wins, per record
+  var n=0;
+  TABLES.forEach(function(t){
+    (incoming[t]||[]).forEach(function(rec){
+      if(!rec||!rec.id)return;
+      var i=db[t].findIndex(function(r){return r.id===rec.id;});
+      if(i<0){db[t].push(rec);n++;}
+      else if((rec._u||0)>(db[t][i]._u||0)){db[t][i]=rec;n++;}
+    });
+  });
+  save();return n;
+}
+function replaceAll(d){db=blank();localStorage.removeItem(KEY);if(d){mergeIn(d);if(d.meta&&d.meta.plantId)db.meta.plantId=d.meta.plantId;}save();}
+function plantId(){
+  var ps=all('plants');
+  if(!ps.some(function(p){return p.id===db.meta.plantId;}))db.meta.plantId=ps.length?ps[0].id:'';
+  return db.meta.plantId;
+}
+function setPlant(id){db.meta.plantId=id;save();}
+function plant(){return get('plants',plantId());}
+function mine(t){var p=plantId();return all(t).filter(function(r){return r.plantId===p;});}
+
+/* ---------- toast ---------- */
+var toastT;
+function toast(msg){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},2800);}
+
+/* ---------- confirm (in-page: browser confirm() is blocked in embedded previews) ---------- */
+function confirmBox(msg,onYes,yesLabel){
+  var d=document.createElement('div');d.className='modal';d.style.zIndex=2500;d.style.alignItems='center';
+  d.innerHTML='<div class="sheet" role="alertdialog" aria-modal="true" style="max-width:380px;border-radius:16px;margin:16px"><div class="body" style="display:block;font-weight:600">'+esc(msg)+'</div><footer><span class="sp"></span><button type="button" class="btn" data-no>Cancel</button><button type="button" class="btn pri" data-yes>'+esc(yesLabel||'Yes')+'</button></footer></div>';
+  document.body.appendChild(d);
+  function key(e){if(e.key==='Escape'){e.stopPropagation();close();}}
+  document.addEventListener('keydown',key,true);
+  function close(){document.removeEventListener('keydown',key,true);d.remove();}
+  $('[data-no]',d).onclick=close;
+  $('[data-yes]',d).onclick=function(){close();onYes();};
+  $('[data-yes]',d).focus();
+}
+var EMBED=!!window.claude||(function(){try{return window.self!==window.top;}catch(e){return true;}})();
+
+/* ---------- download / share ---------- */
+function download(name,text,type){
+  if(window.claude&&window.claude.use){
+    window.claude.use('downloads').then(function(d){
+      if(!d)return showText(name,text);
+      return d.save({filename:name,data:text});
+    }).catch(function(){showText(name,text);});
+    return;
+  }
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));
+  a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function csv(rows){return rows.map(function(r){return r.map(function(c){c=c==null?'':String(c);if(/^[=+\-@\t]/.test(c)&&isNaN(c))c="'"+c;return /[",\r\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\n');}
+function shareText(title,text){
+  if(navigator.share){navigator.share({title:title,text:text}).catch(function(){});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Copied. Paste it into WhatsApp.');},function(){showText(title,text);});}
+  else showText(title,text);
+}
+function showText(title,text){
+  openForm({title:title,fields:[{k:'t',label:'Copy this text',type:'textarea'}],rec:{t:text},saveLabel:'Done',onSave:function(){}});
+  var ta=$('#modalRoot textarea');if(ta){ta.style.minHeight='260px';ta.select();}
+}
+
+/* ---------- forms ----------
+   field: {k,label,type,opts,req,half,hint,step,list,ph}
+   types: text number date time tel select textarea multi section custom
+   custom: {render(rec)->html, mount(el,rec,form), read(el,out,form)} */
+var SIGNED={lat:1,lng:1,baseLat:1,baseLng:1};
+function optList(f,rec){var o=typeof f.opts==='function'?f.opts(rec):(f.opts||[]);return o.map(function(x){return Array.isArray(x)?x:[x,x];});}
+function fieldHtml(f,rec){
+  if(f.type==='section')return '<div class="f sec">'+esc(f.label)+'</div>';
+  var v=rec[f.k],id='f_'+f.k,h='<div class="f'+(f.half?' half':'')+'" data-k="'+esc(f.k)+'">';
+  if(f.label)h+='<label for="'+id+'">'+esc(f.label)+(f.req?' *':'')+'</label>';
+  var common=' id="'+id+'" name="'+esc(f.k)+'"'+(f.req?' required':'');
+  if(f.type==='select'){
+    var ol=optList(f,rec),found=ol.some(function(o){return String(o[0])===String(v==null?'':v);});
+    h+='<select'+common+'>'+(f.req&&found?'':'<option value="">'+esc(f.ph||'Select')+'</option>')+ol.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(v==null?'':v)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';
+  }else if(f.type==='textarea'){
+    h+='<textarea'+common+'>'+esc(v)+'</textarea>';
+  }else if(f.type==='multi'){
+    var cur=v||[];
+    h+='<div class="checks">'+optList(f,rec).map(function(o){return '<label><input type="checkbox" value="'+esc(o[0])+'"'+(cur.indexOf(o[0])>=0?' checked':'')+'>'+esc(o[1])+'</label>';}).join('')+'</div>';
+  }else if(f.type==='custom'){
+    h+='<div class="custom">'+f.render(rec)+'</div>';
+  }else{
+    var lid=f.list?' list="dl_'+f.k+'"':'';
+    h+='<input type="'+(f.type||'text')+'"'+common+lid+' value="'+esc(v==null?'':v)+'"'+(f.type==='number'?' step="'+(f.step||'any')+'" inputmode="decimal"'+(SIGNED[f.k]?'':' min="0"'):'')+(f.type==='time'?' step="900"':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+'>';
+    if(f.list){var L=typeof f.list==='function'?f.list(rec):f.list;h+='<datalist id="dl_'+f.k+'">'+L.map(function(x){return '<option value="'+esc(x)+'">';}).join('')+'</datalist>';}
+  }
+  if(f.hint)h+='<div class="hint">'+esc(f.hint)+'</div>';
+  return h+'</div>';
+}
+var modalCleanup=null;
+function closeModal(){if(modalCleanup){try{modalCleanup();}catch(e){}modalCleanup=null;}$('#modalRoot').innerHTML='';document.body.style.overflow='';}
+function openForm(o){
+  closeModal();
+  var rec=o.rec||{};
+  $('#modalRoot').innerHTML='<div class="modal"><div class="sheet" role="dialog" aria-modal="true"><header><h2>'+esc(o.title)+'</h2><button type="button" class="x" data-x aria-label="Close">&times;</button></header>'+
+    '<form novalidate><div class="body">'+o.fields.map(function(f){return fieldHtml(f,rec);}).join('')+'</div>'+
+    '<footer>'+(o.onDelete?'<button type="button" class="btn warn" data-del>Delete</button>':'')+'<span class="sp"></span><button type="button" class="btn" data-x>Cancel</button><button type="submit" class="btn pri">'+esc(o.saveLabel||'Save')+'</button></footer></form></div></div>';
+  document.body.style.overflow='hidden';
+  var root=$('#modalRoot'),form=$('form',root);
+  o.fields.forEach(function(f){if(f.type==='custom'&&f.mount)f.mount($('[data-k="'+f.k+'"] .custom',form),rec,form);});
+  if(o.mount)o.mount(form,rec);
+  $$('[data-x]',root).forEach(function(b){b.onclick=closeModal;});
+  var d=$('[data-del]',root);
+  if(d)d.onclick=function(){var why=o.canDelete&&o.canDelete();if(why){toast(why);return;}confirmBox('Delete this record?',function(){closeModal();o.onDelete();},'Delete');};
+  form.onsubmit=function(e){
+    e.preventDefault();
+    var out={},bad=null,neg=null;
+    o.fields.forEach(function(f){
+      if(f.type==='section')return;
+      var box=$('[data-k="'+f.k+'"]',form);
+      if(f.type==='custom'){if(f.read){var r=f.read($('.custom',box),out,form);if(r===false)bad=bad||f;}return;}
+      if(f.type==='multi'){out[f.k]=$$('input:checked',box).map(function(i){return i.value;});return;}
+      var el=form.elements[f.k],v=el.value.trim();
+      if(f.req&&!v){bad=bad||f;el.focus();}
+      if(f.type==='number'&&v!==''&&num(v)<0&&!SIGNED[f.k]){neg=neg||f;el.focus();}
+      out[f.k]=f.type==='number'?(v===''?'':num(v)):(f.type==='time'&&v?snapHM(v):v);
+    });
+    if(bad){toast((bad.label||'A field')+' is required');return;}
+    if(neg){toast((neg.label||'A number')+' cannot be negative');return;}
+    if(o.validate){var msg=o.validate(out);if(msg){toast(msg);return;}}
+    closeModal();o.onSave(out,rec);
+  };
+}
+
+/* read-only sheet with an Edit button */
+function openView(o){
+  closeModal();
+  $('#modalRoot').innerHTML='<div class="modal"><div class="sheet" role="dialog" aria-modal="true"><header><h2>'+esc(o.title)+'</h2><button type="button" class="x" data-x aria-label="Close">&times;</button></header>'+
+    '<div class="body view">'+o.html+'</div><footer><span class="sp"></span><button type="button" class="btn" data-x>Close</button>'+(o.onEdit?'<button type="button" class="btn pri" data-edit>Edit</button>':'')+'</footer></div></div>';
+  document.body.style.overflow='hidden';
+  var root=$('#modalRoot');
+  $$('[data-x]',root).forEach(function(b){b.onclick=closeModal;});
+  $('.modal',root).addEventListener('mousedown',function(e){if(e.target===this)closeModal();});
+  var e=$('[data-edit]',root);if(e)e.onclick=function(){closeModal();o.onEdit();};
+  if(o.mount)o.mount($('.body',root));
+}
+
+/* ---------- maps ---------- */
+var liveMaps=[];
+function hasMap(){return typeof L!=='undefined';}
+function mkMap(el,center,zoom){
+  if(!hasMap()){el.classList.add('map-off');el.textContent='Map library did not load. GPS capture still works; the map needs a connection.';return null;}
+  var sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'});
+  var osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+  var m=L.map(el,{layers:[sat],zoomControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false}).setView(center||[20.59,78.96],zoom||(center?15:5));
+  L.control.layers({'Satellite':sat,'Street':osm},null,{position:'topright'}).addTo(m);
+  var warned=false;
+  sat.on('tileerror',function(){
+    if(warned)return;warned=true;
+    var n=L.control({position:'bottomleft'});
+    n.onAdd=function(){var x=L.DomUtil.create('div');x.style.cssText='background:#fff;color:#14181F;padding:4px 8px;border-radius:6px;font-size:12px;max-width:230px;box-shadow:0 1px 4px rgba(0,0,0,.3)';x.textContent=EMBED?'Satellite imagery is blocked in this preview. Pins and fences still work.':'No map imagery (offline?). Pins and fences still work.';return x;};
+    n.addTo(m);
+  });
+  liveMaps.push(m);
+  setTimeout(function(){if(liveMaps.indexOf(m)>=0)m.invalidateSize({animate:false});},60);
+  return m;
+}
+function killMaps(){liveMaps.forEach(function(m){try{m.remove();}catch(e){}});liveMaps=[];}
+function dropMap(m){var i=liveMaps.indexOf(m);if(i>=0)liveMaps.splice(i,1);try{m.remove();}catch(e){}}
+function pinIcon(label,color){return L.divIcon({className:'',html:'<div class="pin" style="background:'+color+'">'+esc(label)+'</div>',iconSize:[26,26],iconAnchor:[13,13]});}
+function vtxIcon(){return L.divIcon({className:'',html:'<div class="vtx"></div>',iconSize:[16,16],iconAnchor:[8,8]});}
+
+window.FS={$:$,$$:$$,esc:esc,pad:pad,iso:iso,today:today,addDays:addDays,dayDiff:dayDiff,fmtDate:fmtDate,nowHM:nowHM,hmToMin:hmToMin,minToHM:minToHM,durTxt:durTxt,
+  num:num,r1:r1,r2:r2,fmt:fmt,inr:inr,uid:uid,code:code,sum:sum,by:by,hav:hav,polyAcres:polyAcres,centroid:centroid,gps:gps,
+  TABLES:TABLES,all:all,get:get,put:put,del:del,mergeIn:mergeIn,replaceAll:replaceAll,raw:function(){return db;},
+  plantId:plantId,setPlant:setPlant,plant:plant,mine:mine,toast:toast,download:download,csv:csv,shareText:shareText,
+  openForm:openForm,openView:openView,optList:optList,roundQ:roundQ,snapHM:snapHM,closeModal:closeModal,confirmBox:confirmBox,EMBED:EMBED,setModalCleanup:function(f){modalCleanup=f;},
+  hasMap:hasMap,mkMap:mkMap,killMaps:killMaps,dropMap:dropMap,pinIcon:pinIcon,vtxIcon:vtxIcon};
+})();
+
+</script>
+<script>
+/* Buyofuel Feedstock pilot: screens and actions. */
+(function(){
+'use strict';
+var F=FS,$=F.$,$$=F.$$,esc=F.esc,num=F.num,fmt=F.fmt,inr=F.inr,sum=F.sum,by=F.by,fmtDate=F.fmtDate,today=F.today;
+
+var ICON={dash:'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',farms:'M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10zM12 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z',harvest:'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4',machines:'M4 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0zM15 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM7 14V7h6l2 5h4v4',route:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6',jobs:'M8 5h8v3H8zM6 6H5v15h14V6h-1M9 12h6M9 16h6',maint:'M14.5 6.5a4 4 0 0 0 5 5L11 20l-3 1 1-3 8.5-8.5a4 4 0 0 0-3-3z',bales:'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',transport:'M3 6h11v10H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',plants:'M3 21V10l6 4v-4l6 4V5h6v16zM7 17h2M12 17h2',data:'M12 4v11M8 11l4 4 4-4M5 20h14'};
+var TABS=[['dash','Overview'],['farms','Farms'],['harvest','Harvest'],['machines','Machines'],['route','Routing'],['jobs','Job cards'],['maint','Maintenance'],['bales','Bales'],['transport','Transport'],['plants','Plants'],['data','Data']];
+var CROPS=['Paddy straw','Wheat straw','Maize stover','Sugarcane trash','Napier grass','Cotton stalk','Mustard stalk','Soybean residue','Other'];
+var MTYPES=['Tractor','Slasher','Raker','Baler','Loader','Trailer','Truck','Other'];
+var OPS=['Slashing','Raking','Baling','Loading','Other'];
+var OP_OF={Slasher:'Slashing',Raker:'Raking',Baler:'Baling',Loader:'Loading'};
+var PARTS={
+  Baler:['Net wrap roll','Twine','Pickup tines','Knives','Belts','Chain','Bearings','Shear bolt'],
+  Slasher:['Blades','Blade bolts','Gearbox oil','PTO shaft','Skids'],
+  Raker:['Tine springs','Tine arms','Wheel bearings'],
+  Tractor:['Engine oil','Oil filter','Air filter','Diesel filter','Hydraulic oil','Tyre','Battery','Clutch plate'],
+  any:['Grease','Welding work','Hydraulic hose','Full service']
+};
+var COLORS=['#1A75DA','#D9480F','#12784A','#8E44AD','#B0790A','#0B7285','#C2255C'];
+var STATUS_CLS={'Registered':'','Harvest confirmed':'info','Scheduled':'thin','In operation':'thin','Baled':'go','Cleared':'go','Dropped':'stop',
+  'Planned':'info','In progress':'thin','Done':'go','Cancelled':'stop','Loading':'info','In transit':'thin','Delivered':'go','At yard':'go','First mile':'','Second mile':'info','Direct':'thin',
+  'Available':'go','Under maintenance':'stop','Idle':'','Draft':'','Invoiced':'thin','Paid':'go'};
+var SPEED=18,ROADF=1.35,SETUP=15;
+var SIZES=['Large (350-400 kg)','Small (180-220 kg)'],LEGS=['First mile','Second mile','Direct'];
+
+var ui={tab:'dash',sub:{farms:'fields',machines:'fleet',maint:'log',bales:'count',transport:'trips'},legF:'',routeDate:F.addDays(today(),1),q:'',fStatus:'',jobDate:'',jobStatus:'',addSet:'',billSel:{}};
+
+function chip(s){return '<span class="chip '+(STATUS_CLS[s]||'')+'">'+esc(s)+'</span>';}
+function has(v){return v!==''&&v!=null;}
+
+/* ---------- derived numbers ---------- */
+var memo=null;
+function M(){
+  if(memo)return memo;
+  var m={made:{},coll:{},jobState:{},baled:{},sched:{},lastBale:{},pay:{},small:{}},t=today();
+  F.all('jobs').forEach(function(j){
+    if(j.status==='Cancelled')return;
+    if(num(j.bales)){m.made[j.fieldId]=(m.made[j.fieldId]||0)+num(j.bales);
+      var jf=F.get('fields',j.fieldId),sm=jobSize(j)===SIZES[1];m.pay[j.fieldId]=(m.pay[j.fieldId]||0)+num(j.bales)*farmerRate(jf&&F.get('plants',jf.plantId),sm);if(sm)m.small[j.fieldId]=(m.small[j.fieldId]||0)+num(j.bales);if(!m.lastBale[j.fieldId]||j.date>m.lastBale[j.fieldId])m.lastBale[j.fieldId]=j.date;}
+    if(j.status==='Done'&&j.operation==='Baling')m.baled[j.fieldId]=true;
+    if(j.status==='Done'||j.status==='In progress')m.jobState[j.fieldId]=true;
+    if(j.status==='Planned'&&j.date>=t)m.sched[j.fieldId]=true;
+  });
+  F.all('routes').forEach(function(r){if(r.date>=t)(r.stops||[]).forEach(function(s){m.sched[s.fieldId]=true;});});
+  F.all('trips').forEach(function(tr){(tr.pickups||[]).forEach(function(p){m.coll[p.fieldId]=(m.coll[p.fieldId]||0)+num(p.bales);});});
+  return memo=m;
+}
+function fStatus(f){
+  var m=M(),made=m.made[f.id]||0;
+  if(f.state==='Dropped')return 'Dropped';
+  if(made>0&&(m.coll[f.id]||0)>=made)return 'Cleared';
+  if(m.baled[f.id]||made>0)return 'Baled';
+  if(m.jobState[f.id])return 'In operation';
+  if(m.sched[f.id])return 'Scheduled';
+  return f.harvestSure==='Confirmed'?'Harvest confirmed':'Registered';
+}
+function isOpen(f){var s=fStatus(f);return s==='Registered'||s==='Harvest confirmed';}
+function readyDate(f){if(!f.harvestDate)return '';var p=F.get('plants',f.plantId);return F.addDays(f.harvestDate,p&&has(p.dryDays)?num(p.dryDays):1);}
+function farmerOf(f){return F.get('farmers',f.farmerId)||{name:'(farmer removed)',phone:'',village:''};}
+function fLabel(f){if(!f)return '(field removed)';var fa=farmerOf(f);return fa.name+(f.name?' · '+f.name:'');}
+function nm(t,id,k){var r=F.get(t,id);return r?r[k||'name']:'';}
+function mName(id){var m=F.get('machines',id);return m?m.code+(m.type?' ('+m.type+')':''):'';}
+function fpos(f){
+  if(!f)return null;
+  if(has(f.lat)&&has(f.lng)&&(num(f.lat)||num(f.lng)))return [num(f.lat),num(f.lng)];
+  return f.boundary&&f.boundary.length?F.centroid(f.boundary):null;
+}
+function ppos(p){return p&&has(p.lat)&&has(p.lng)&&(num(p.lat)||num(p.lng))?[num(p.lat),num(p.lng)]:null;}
+function jobHrs(j){
+  if(has(j.hours)&&num(j.hours)>0)return num(j.hours);
+  if(has(j.hmStart)&&has(j.hmEnd)&&num(j.hmEnd)>num(j.hmStart))return F.r2(num(j.hmEnd)-num(j.hmStart));
+  var a=F.hmToMin(j.startTime),b=F.hmToMin(j.endTime);
+  if(a!=null&&b!=null){if(b<a)b+=1440;return F.r2((b-a)/60);}
+  return 0;
+}
+function machineHours(mid,from){
+  return sum(F.all('jobs').filter(function(j){
+    if(j.status!=='Done'||(from&&j.date<from))return false;
+    if(j.machineId===mid)return true;
+    var m=F.get('machines',j.machineId);return !!(m&&m.tractorId===mid);
+  }),jobHrs);
+}
+function serviceState(m){
+  if(!num(m.serviceEvery))return null;
+  var last=F.all('maint').filter(function(x){return x.machineId===m.id&&x.kind==='Service';}).sort(by('date',true))[0];
+  var hrs=machineHours(m.id,last?last.date:'');
+  return {hrs:hrs,due:hrs>=num(m.serviceEvery),last:last?last.date:''};
+}
+function legOf(t){return t.leg||'Direct';}
+function toPlant(t){return legOf(t)!=='First mile';}
+function tripBales(t){return legOf(t)==='Second mile'?num(t.yardBales):sum(t.pickups||[],function(p){return p.bales;});}
+function gotBales(t){return has(t.receivedBales)?num(t.receivedBales):tripBales(t);}
+function jobSize(j){var m=F.get('machines',j.machineId);return j.baleSize||(m&&m.baleSize)||SIZES[0];}
+function farmerRate(p,small){p=p||{};return small?(has(p.farmerRateSmall)?num(p.farmerRateSmall):75):(has(p.farmerRate)?num(p.farmerRate):100);}
+function yardStock(id){
+  var s={inn:0,onway:0,out:0};
+  F.all('trips').forEach(function(t){
+    if(t.yardId!==id)return;
+    if(legOf(t)==='First mile'){if(t.status==='Delivered')s.inn+=gotBales(t);else s.onway+=tripBales(t);}
+    else if(legOf(t)==='Second mile')s.out+=tripBales(t);
+  });
+  s.bal=s.inn-s.out;return s;
+}
+function tripRoute(t){var y=nm('yards',t.yardId)||'dump yard',l=legOf(t);return l==='First mile'?'Farm to '+y:l==='Second mile'?y+' to plant':'Farm straight to plant';}
+function tripStatus(t){return t.status==='Delivered'&&!toPlant(t)?'At yard':t.status;}
+function tripTonnes(t){
+  var p=F.get('plants',t.plantId)||{};
+  if(num(t.grossKg)&&num(t.tareKg))return {t:(num(t.grossKg)-num(t.tareKg))/1000,weighed:true};
+  return {t:gotBales(t)*(num(p.baleKg)||0)/1000,weighed:false};
+}
+function billedTripIds(){var s={};F.all('bills').forEach(function(b){(b.tripIds||[]).forEach(function(id){s[id]=b;});});return s;}
+
+/* ---------- entity forms ---------- */
+function myMachines(){var p=F.plantId();return F.all('machines').filter(function(m){return !m.plantId||m.plantId===p;});}
+function myMaint(){var ids={};myMachines().forEach(function(m){ids[m.id]=1;});return F.all('maint').filter(function(x){return ids[x.machineId];});}
+function machineOpts(filter){return function(rec){rec=rec||{};var p=F.plantId();return F.all('machines').filter(function(m){return !m.plantId||m.plantId===p||m.id===rec.machineId||m.id===rec.tractorId||(rec.machineIds||[]).indexOf(m.id)>=0;}).filter(filter||function(){return true;}).sort(by('code')).map(function(m){return [m.id,mName(m.id)];});};}
+function opOpts(){return F.all('operators').sort(by('name')).map(function(o){return [o.id,o.name+(o.role?' ('+o.role+')':'')];});}
+function plantOpts(){return F.all('plants').map(function(p){return [p.id,p.name];});}
+function fieldOpts(){return F.mine('fields').map(function(f){return [f.id,fLabel(f)+' · '+fmt(f.acres)+' ac'];}).sort(function(a,b){return a[1]<b[1]?-1:1;});}
+function baseOpts(){return F.mine('bases').sort(by('name')).map(function(b){return [b.id,b.name];});}
+function setOpts(){return F.mine('sets').sort(by('name')).map(function(s){return [s.id,s.name];});}
+function farmerOpts(){return F.mine('farmers').sort(by('name')).map(function(x){return [x.id,x.name+(x.village?', '+x.village:'')];});}
+function partList(rec){var m=F.get('machines',rec.machineId),a=[];if(m&&PARTS[m.type])a=PARTS[m.type].slice();else Object.keys(PARTS).forEach(function(k){if(k!=='any')a=a.concat(PARTS[k]);});return a.concat(PARTS.any);}
+
+var ENT={
+  plants:{title:'CBG plant',fields:[
+    {k:'name',label:'Plant name',req:1},{k:'location',label:'Town / district'},
+    {k:'lat',label:'Latitude',type:'number',half:1},{k:'lng',label:'Longitude',type:'number',half:1,hint:'Long-press the plant gate in Google Maps to copy these.'},
+    {type:'section',label:'Order'},
+    {k:'orderRef',label:'Order / PO reference',half:1},{k:'feedstock',label:'Feedstock',type:'select',opts:CROPS,half:1},
+    {k:'orderQty',label:'Order quantity (tonnes)',type:'number',half:1},{k:'saleRate',label:'Sale rate (₹ per tonne)',type:'number',half:1},
+    {k:'orderStart',label:'Supply from',type:'date',half:1},{k:'orderEnd',label:'Supply until',type:'date',half:1},
+    {type:'section',label:'Field assumptions'},
+    {k:'baleKg',label:'Average bale weight (kg)',type:'number',half:1,hint:'Used when a trip has no weighbridge slip.'},
+    {k:'farmerRate',label:'Farmer rate, large bale 350-400 kg (Rs per bale)',type:'number',half:1},{k:'farmerRateSmall',label:'Farmer rate, small bale 180-220 kg (Rs per bale)',type:'number',half:1,hint:'Usual: 100 large, 75 small. 0 if straw is taken free.'},
+    {k:'dryDays',label:'Days from harvest to machine entry',type:'number',half:1,hint:'Drying gap before baling. Default 1.'},
+    {k:'contact',label:'Plant contact',half:1},{k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){return {baleKg:350,dryDays:1,farmerRate:100,farmerRateSmall:75};}},
+  farmers:{title:'farmer',scoped:1,fields:[
+    {k:'name',label:'Farmer name',req:1},{k:'phone',label:'Phone',type:'tel',half:1},{k:'village',label:'Village',half:1},
+    {type:'section',label:'Bank details for direct transfer'},
+    {k:'accName',label:'Account holder name',hint:'As printed on the passbook. Blank = same as farmer name.'},
+    {k:'accNo',label:'Bank account number',half:1},{k:'ifsc',label:'IFSC code',half:1},
+    {k:'bank',label:'Bank',half:1},{k:'branch',label:'Branch',half:1},{k:'upi',label:'UPI ID (optional)',half:1},
+    {k:'notes',label:'Notes',type:'textarea'}],
+    before:function(r){r.ifsc=String(r.ifsc||'').toUpperCase().replace(/\s/g,'');r.accNo=String(r.accNo||'').replace(/\s/g,'');},
+    validate:function(v){var i=String(v.ifsc||'').toUpperCase().replace(/\s/g,'');if(i&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(i))return 'IFSC should be 11 characters, like SBIN0001234';
+      var a=String(v.accNo||'').replace(/\s/g,'');if(a&&!/^\d{6,18}$/.test(a))return 'Account number should be 6 to 18 digits';},
+    extra:function(r){var m=M(),mine=F.all('fields').filter(function(f){return f.farmerId===r.id;}),paid=sum(F.all('payments').filter(function(x){return x.farmerId===r.id;}),function(x){return x.amount;}),due=sum(mine,function(f){return m.pay[f.id]||0;});
+      return [['Fields',mine.length+', '+fmt(sum(mine,function(f){return f.acres;}))+' acres'],['Bales made',fmt(sum(mine,function(f){return m.made[f.id]||0;}),0)],['Payable / paid',inr(due)+' / '+inr(paid)],['Balance',inr(due-paid)]];}},
+  machines:{title:'machine',fields:[
+    {k:'code',label:'Machine code / name',req:1,half:1,ph:'BAL-01'},{k:'type',label:'Type',type:'select',opts:MTYPES,req:1,half:1},
+    {type:'section',label:'Vehicle / equipment detail'},
+    {k:'make',label:'Make',half:1},{k:'model',label:'Model',half:1},
+    {k:'regNo',label:'Vehicle reg. no.',half:1},{k:'serial',label:'Chassis / serial no.',half:1},
+    {k:'hp',label:'HP / working width',half:1},{k:'year',label:'Year',half:1},
+    {k:'ownership',label:'Ownership',type:'select',opts:['Owned','Hired'],half:1},{k:'vendor',label:'Owner / vendor (if hired)',half:1},
+    {type:'section',label:'Deployment'},
+    {k:'plantId',label:'Deployed at',type:'select',opts:plantOpts,half:1},{k:'status',label:'Status',type:'select',opts:['Available','Under maintenance','Idle'],half:1},
+    {k:'tractorId',label:'Paired tractor (for implements)',type:'select',opts:machineOpts(function(m){return m.type==='Tractor';}),half:1,hint:'Implement hours also count on this tractor.'},
+    {k:'operatorId',label:'Usual operator',type:'select',opts:opOpts,half:1},
+    {k:'hourMeter',label:'Hour meter now',type:'number',half:1},{k:'serviceEvery',label:'Service every (hours)',type:'number',half:1},
+    {k:'baleSize',label:'Bale size (balers only)',type:'select',opts:SIZES,half:1,hint:'Sets the farmer rate for bales from this baler.'},
+    {k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){return {status:'Available',ownership:'Owned',plantId:F.plantId()};},
+    extra:function(r){var s=serviceState(r);return [['Hours logged',fmt(machineHours(r.id))+' h on closed job cards'],['Diesel logged',fmt(sum(F.all('diesel').filter(function(d){return d.machineId===r.id;}),function(d){return d.litres;}))+' L']].concat(s?[['Since last service',fmt(s.hrs)+' h'+(s.due?' (due)':'')]]:[]);}},
+  operators:{title:'operator',fields:[
+    {k:'name',label:'Name',req:1},{k:'phone',label:'Phone',type:'tel',half:1},{k:'role',label:'Role',type:'select',opts:['Operator','Driver','Helper','Supervisor'],half:1},
+    {k:'licenceNo',label:'Licence no.',half:1},{k:'licenceExpiry',label:'Licence valid until',type:'date',half:1},
+    {k:'wage',label:'Wage (₹ per day)',type:'number',half:1},{k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){return {role:'Operator'};}},
+  sets:{title:'machine set',scoped:1,fields:[
+    {k:'name',label:'Set name',req:1,ph:'Set A'},
+    {k:'machineIds',label:'Machines in this set',type:'multi',opts:machineOpts()},
+    {k:'operatorId',label:'Set in-charge',type:'select',opts:opOpts},
+    {k:'acresPerHour',label:'Throughput (acres per hour)',type:'number',half:1,hint:'Whole set, cut to bale.'},
+    {k:'shiftStart',label:'Shift starts',type:'time',half:1},{k:'shiftHours',label:'Shift length (hours)',type:'number',half:1},
+    {k:'baseId',label:'Equipment base (night halt)',type:'select',opts:baseOpts,hint:'The day starts from this base and ends back there. Blank = the plant. Add bases under Machines, Bases.'},
+    {k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){var b=F.mine('bases');return {acresPerHour:2,shiftStart:'06:00',shiftHours:10,machineIds:[],baseId:b.length===1?b[0].id:''};}},
+  diesel:{title:'diesel entry',scoped:1,fields:[
+    {k:'date',label:'Date',type:'date',req:1,half:1},{k:'machineId',label:'Machine',type:'select',opts:machineOpts(),req:1,half:1},
+    {k:'litres',label:'Litres filled',type:'number',req:1,half:1},{k:'rate',label:'Rate (₹ per litre)',type:'number',half:1},
+    {k:'hourMeter',label:'Hour meter at fill',type:'number',half:1},{k:'source',label:'Filled from',type:'select',opts:['Fuel station','Bowser','Barrel / can'],half:1},
+    {k:'filledBy',label:'Filled by',half:1},{k:'billNo',label:'Bill / slip no.',half:1},{k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){return {date:today(),source:'Fuel station'};}},
+  maint:{title:'maintenance entry',fields:[
+    {k:'date',label:'Date',type:'date',req:1,half:1},{k:'machineId',label:'Machine',type:'select',opts:machineOpts(),req:1,half:1},
+    {k:'kind',label:'Kind',type:'select',opts:['Consumable','Spare replaced','Service','Breakdown repair'],req:1,half:1},
+    {k:'item',label:'Item / work',req:1,half:1,list:partList,ph:'Net wrap roll, blades, tine springs'},
+    {k:'qty',label:'Quantity',type:'number',half:1},{k:'unit',label:'Unit',half:1,list:['nos','rolls','set','litres','kg']},
+    {k:'cost',label:'Cost (₹)',type:'number',half:1},{k:'hourMeter',label:'Hour meter',type:'number',half:1},
+    {k:'downtimeHrs',label:'Downtime (hours)',type:'number',half:1},{k:'vendor',label:'Vendor / workshop',half:1},
+    {k:'doneBy',label:'Done by',half:1},{k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){return {date:today(),kind:'Consumable',qty:1};}},
+  jobs:{title:'job card',scoped:1,fields:[
+    {k:'date',label:'Date',type:'date',req:1,half:1},{k:'status',label:'Status',type:'select',opts:['Planned','In progress','Done','Cancelled'],req:1,half:1},
+    {k:'fieldId',label:'Field',type:'select',opts:fieldOpts,req:1},
+    {k:'operation',label:'Operation',type:'select',opts:OPS,req:1,half:1},{k:'setId',label:'Machine set',type:'select',opts:setOpts,half:1},
+    {k:'machineId',label:'Machine',type:'select',opts:machineOpts(),half:1},{k:'operatorId',label:'Operator',type:'select',opts:opOpts,half:1},
+    {k:'plannedStart',label:'Planned start',type:'time',half:1},{k:'plannedHours',label:'Planned hours',type:'number',half:1},
+    {type:'section',label:'Actuals'},
+    {k:'startTime',label:'Started',type:'time',half:1},{k:'endTime',label:'Finished',type:'time',half:1},
+    {k:'hmStart',label:'Hour meter start',type:'number',half:1},{k:'hmEnd',label:'Hour meter end',type:'number',half:1},
+    {k:'hours',label:'Operating hours',type:'number',half:1,hint:'Blank = from hour meter, else from clock times.'},
+    {k:'acresDone',label:'Acres done',type:'number',half:1},
+    {k:'bales',label:'Bales made',type:'number',half:1},{k:'baleSize',label:'Bale size',type:'select',opts:SIZES,half:1,hint:'Blank = the baler setting, else large.'},{k:'remarks',label:'Remarks',type:'textarea'}],
+    defaults:function(){return {date:today(),status:'Planned',operation:'Baling'};},
+    before:jobBefore,
+    validate:function(v){
+      if(has(v.hmStart)&&has(v.hmEnd)&&num(v.hmEnd)<num(v.hmStart))return 'Hour meter end is below the start reading';
+      if(v.startTime&&v.endTime&&v.endTime<v.startTime)return 'Finish time is before the start time';},
+    extra:function(r){return [['Job card no.',esc(r.no||'')]].concat(r.status==='Done'?[['Hours counted',fmt(jobHrs(r),2)+' h']]:[]);}},
+  yards:{title:'dump yard',scoped:1,fields:[
+    {k:'name',label:'Yard name',req:1,ph:'Kankipadu yard'},{k:'location',label:'Village / landmark'},
+    {k:'lat',label:'Latitude',type:'number',half:1},{k:'lng',label:'Longitude',type:'number',half:1},
+    {k:'caretaker',label:'Caretaker / owner',half:1},{k:'phone',label:'Phone',type:'tel',half:1},
+    {k:'capacity',label:'Capacity (bales)',type:'number',half:1},{k:'rent',label:'Rent (Rs per month)',type:'number',half:1},
+    {k:'notes',label:'Notes',type:'textarea'}],
+    extra:function(r){var s=yardStock(r.id);return [['In stock now',fmt(s.bal,0)+' bales'],['Received from farms',fmt(s.inn,0)+' bales'],['Sent to plant',fmt(s.out,0)+' bales'],['On the way in',fmt(s.onway,0)+' bales']];}},
+  bases:{title:'equipment base',scoped:1,fields:[
+    {k:'name',label:'Base name',req:1,ph:'Paritala shed'},{k:'location',label:'Village / landmark'},
+    {k:'lat',label:'Latitude',type:'number',half:1},{k:'lng',label:'Longitude',type:'number',half:1,hint:'Needed for route times. Copy from Google Maps if you are not standing there.'},
+    {k:'caretaker',label:'Caretaker / watchman',half:1},{k:'phone',label:'Phone',type:'tel',half:1},
+    {k:'rent',label:'Rent (Rs per month)',type:'number',half:1},{k:'notes',label:'Notes',type:'textarea'}],
+    extra:function(r){var ss=F.mine('sets').filter(function(s){return s.baseId===r.id;}),n=sum(ss,function(s){return (s.machineIds||[]).length;});
+      return [['Sets kept here',esc(ss.map(function(s){return s.name;}).join(', ')||'None yet')],['Machines kept here',fmt(n,0)]];}},
+  trips:{title:'transport trip',scoped:1,fields:[
+    {k:'leg',label:'Movement',type:'select',req:1,opts:[['First mile','First mile: farm to dump yard'],['Second mile','Second mile: dump yard to plant'],['Direct','Direct: farm straight to plant (rare)']]},
+    {k:'date',label:'Date',type:'date',req:1,half:1},{k:'status',label:'Status',type:'select',opts:[['Loading','Loading'],['In transit','In transit'],['Delivered','Delivered / unloaded']],req:1,half:1},
+    {k:'yardId',label:'Dump yard',type:'select',opts:function(){return F.mine('yards').sort(by('name')).map(function(y){return [y.id,y.name+' (in stock: '+fmt(yardStock(y.id).bal,0)+')'];});},hint:'No yard listed? Add one under Transport, Dump yards.'},
+    {k:'pickups',label:'Bales loaded, by field',type:'custom',render:pkRender,mount:pkMount,read:pkRead,view:function(r){return (r.pickups||[]).map(function(x){return esc(fLabel(F.get('fields',x.fieldId)))+': '+fmt(x.bales,0)+' bales';}).join('<br>');}},
+    {k:'yardBales',label:'Bales loaded at the yard',type:'number'},
+    {k:'vehicleNo',label:'Vehicle no.',req:1,half:1},{k:'vehicleType',label:'Vehicle type',type:'select',opts:['Tractor trolley','Hydraulic trolley','Truck','Trailer','Pickup'],half:1},
+    {k:'driver',label:'Driver',half:1},{k:'driverPhone',label:'Driver phone',type:'tel',half:1},
+    {k:'transporter',label:'Transporter',half:1},{k:'dispatchTime',label:'Left at',type:'time',half:1},
+    {type:'section',label:'On arrival'},
+    {k:'arrivalTime',label:'Reached at',type:'time',half:1},{k:'receivedBales',label:'Bales received',type:'number',half:1},
+    {k:'grossKg',label:'Gross weight (kg)',type:'number',half:1},{k:'tareKg',label:'Tare weight (kg)',type:'number',half:1},
+    {k:'slipNo',label:'Weighbridge slip no.',half:1},{k:'freight',label:'Freight (Rs)',type:'number',half:1},
+    {k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){return {date:today(),status:'Loading',vehicleType:'Tractor trolley',pickups:[],leg:F.mine('yards').length?'First mile':'Direct'};},
+    mount:function(form){
+      function box(k){return $('[data-k="'+k+'"]',form);}
+      function sync(){var l=form.elements.leg.value;
+        box('pickups').style.display=l==='Second mile'?'none':'';
+        box('yardBales').style.display=l==='Second mile'?'':'none';
+        box('yardId').style.display=l==='Direct'?'none':'';
+        ['grossKg','tareKg','slipNo'].forEach(function(k){box(k).style.display=l==='First mile'?'none':'';});}
+      form.elements.leg.onchange=sync;sync();},
+    validate:function(v,rec){rec=rec||{};
+      if(v.leg!=='Direct'&&!v.yardId)return 'Pick the dump yard';
+      if(v.leg==='Second mile'&&!(num(v.yardBales)>0))return 'Enter the bales loaded at the yard';
+      if(v.leg!=='Second mile'&&!(v.pickups&&v.pickups.length))return 'Add the bales loaded, by field';
+      if(v.leg==='Second mile'){var own=rec.id&&legOf(rec)==='Second mile'&&rec.yardId===v.yardId?num(rec.yardBales):0,st=yardStock(v.yardId).bal+own;
+        if(num(v.yardBales)>st)return 'Only '+fmt(st,0)+' bales are in stock at this yard';}
+      else{var m=M(),over='';(v.pickups||[]).forEach(function(p){var f=F.get('fields',p.fieldId),mine=rec.id&&legOf(rec)!=='Second mile'?sum((rec.pickups||[]).filter(function(q){return q.fieldId===p.fieldId;}),function(q){return q.bales;}):0,
+          bal=(m.made[p.fieldId]||0)-(m.coll[p.fieldId]||0)+mine;if(!over&&p.bales>bal)over='Only '+fmt(bal,0)+' bales are lying in '+fLabel(f)+'. Close its baling job card first if more were made.';});
+        if(over)return over;}
+      var loaded=v.leg==='Second mile'?num(v.yardBales):sum(v.pickups||[],function(p){return p.bales;});
+      if(has(v.receivedBales)&&num(v.receivedBales)>loaded)return 'Bales received cannot be more than the '+fmt(loaded,0)+' loaded';
+      if(has(v.grossKg)&&has(v.tareKg)&&num(v.tareKg)>=num(v.grossKg))return 'Tare must be below gross weight';},
+    before:function(r){if(!r.no)r.no=F.code('TR');if(r.leg==='Second mile')r.pickups=[];else r.yardBales='';if(r.leg==='Direct')r.yardId='';if(r.leg==='First mile'){r.grossKg='';r.tareKg='';r.slipNo='';}},
+    extra:function(r){var w=tripTonnes(r);return [['Trip no.',esc(r.no||'')],['Route',esc(tripRoute(r))],['Bales loaded',fmt(tripBales(r),0)]].concat(r.status==='Delivered'&&toPlant(r)?[['Weight',fmt(w.t,2)+' t'+(w.weighed?' net':' estimated')]]:[]);}},
+  bills:{title:'plant bill',scoped:1,fields:[
+    {k:'date',label:'Bill date',type:'date',req:1,half:1},{k:'status',label:'Status',type:'select',opts:['Draft','Invoiced','Paid'],req:1,half:1},
+    {k:'rate',label:'Rate (₹ per tonne)',type:'number',half:1},{k:'invoiceNo',label:'Zoho Books invoice no.',half:1},{k:'notes',label:'Notes',type:'textarea'}],
+    before:function(r){r.amount=Math.round(num(r.tonnes)*num(r.rate));},
+    extra:function(r){return [['Bill no.',esc(r.no||'')],['Trips',(r.tripIds||[]).map(function(id){return esc(nm('trips',id,'no'));}).filter(Boolean).join(', ')],['Bales',fmt(r.bales,0)],['Tonnes',fmt(r.tonnes,2)],['Amount',inr(r.amount)]];}},
+  payments:{title:'farmer payment',scoped:1,fields:[
+    {k:'farmerId',label:'Farmer',type:'select',opts:farmerOpts,req:1},
+    {k:'date',label:'Date',type:'date',req:1,half:1},{k:'amount',label:'Amount (₹)',type:'number',req:1,half:1},
+    {k:'mode',label:'Mode',type:'select',opts:['UPI','Bank transfer','Cash','Cheque'],half:1},{k:'ref',label:'Reference',half:1},{k:'notes',label:'Notes',type:'textarea'}],
+    defaults:function(){return {date:today(),mode:'UPI'};}}
+};
+function inUse(t,id){
+  function any(tb,fn){return F.all(tb).some(fn);}
+  if(t==='plants'&&F.TABLES.some(function(tb){return tb!=='plants'&&any(tb,function(r){return r.plantId===id;});}))return 'This plant still has farms, machines or trips under it. Remove or move those first.';
+  if(t==='farmers'&&(any('fields',function(r){return r.farmerId===id;})||any('payments',function(r){return r.farmerId===id;})))return 'This farmer has fields or payments on record, so cannot be deleted.';
+  if(t==='fields'&&(any('jobs',function(r){return r.fieldId===id;})||any('trips',function(r){return (r.pickups||[]).some(function(p){return p.fieldId===id;});})))return 'This field has job cards or trips. Set Field state to Dropped instead.';
+  if(t==='yards'&&any('trips',function(r){return r.yardId===id;}))return 'This yard has trips on record, so cannot be deleted.';
+  if(t==='machines'&&(any('jobs',function(r){return r.machineId===id;})||any('diesel',function(r){return r.machineId===id;})||any('maint',function(r){return r.machineId===id;})))return 'This machine has job cards, diesel or maintenance on record. Set its status to Idle instead.';
+  if(t==='trips'&&billedTripIds()[id])return 'This trip is on bill '+billedTripIds()[id].no+'. Delete the bill first.';
+  return '';
+}
+function edit(t,id,defaults,after){
+  var E=ENT[t],rec=id?F.get(t,id):Object.assign({},E.defaults?E.defaults():{},defaults||{});
+  if(!rec)return;
+  if(t==='trips'&&id&&billedTripIds()[id]){F.toast('This trip is on bill '+billedTripIds()[id].no+'. Delete the bill to change it.');return;}
+  F.openForm({title:(id?'Edit ':'New ')+E.title,fields:E.fields,rec:rec,mount:E.mount,validate:E.validate?function(v){return E.validate(v,rec);}:null,canDelete:function(){return inUse(t,id);},
+    onSave:function(v){var r=Object.assign({},rec,v);if(E.scoped&&!r.plantId)r.plantId=F.plantId();if(E.before)E.before(r);F.put(t,r);
+      if(t==='plants'&&!id)F.setPlant(r.id);if(after)after(r);render();F.toast('Saved');},
+    onDelete:id?function(){F.del(t,id);render();}:null});
+}
+/* read-only view of any record, with Edit alongside */
+function valHtml(f,rec){
+  var x=rec[f.k];
+  if(f.view)return f.view(rec);
+  if(f.type==='custom'||!has(x)||(Array.isArray(x)&&!x.length))return '';
+  if(f.type==='select'){var o=F.optList(f,rec).filter(function(q){return String(q[0])===String(x);})[0];return esc(o?o[1]:x);}
+  if(f.type==='multi'){var os=F.optList(f,rec);return esc(x.map(function(id){var q=os.filter(function(z){return z[0]===id;})[0];return q?q[1]:'';}).filter(Boolean).join(', '));}
+  if(f.type==='date')return fmtDate(x);
+  if(f.type==='tel')return tel(x);
+  return esc(x).replace(/\n/g,'<br>');
+}
+function dl(rows){rows=rows.filter(function(r){return r[1]!==''&&r[1]!=null;});return rows.length?'<dl>'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd>';}).join('')+'</dl>':'';}
+function viewHtml(fields,rec,extra){
+  var groups=[{label:'',rows:(extra||[]).slice()}];
+  fields.forEach(function(f){
+    if(f.type==='section'){groups.push({label:f.label,rows:[]});return;}
+    groups[groups.length-1].rows.push([f.label,valHtml(f,rec)]);
+  });
+  return groups.map(function(g){var b=dl(g.rows);return b?(g.label?'<h3>'+esc(g.label)+'</h3>':'')+b:'';}).join('')||'<p class="muted">Nothing filled in yet.</p>';
+}
+function view(t,id){
+  var E=ENT[t],rec=F.get(t,id);if(!rec)return;
+  var name=rec.name||rec.code||rec.no||'';
+  F.openView({title:E.title.charAt(0).toUpperCase()+E.title.slice(1)+(name?': '+name:''),html:viewHtml(E.fields,rec,E.extra?E.extra(rec):null),onEdit:function(){edit(t,id);}});
+}
+function viewField(id){
+  var f=F.get('fields',id);if(!f)return;
+  var fa=farmerOf(f),m=M(),pos=fpos(f),fence=f.boundary&&f.boundary.length>=3,made=m.made[f.id]||0,jobs=F.all('jobs').filter(function(j){return j.fieldId===id&&j.status!=='Cancelled';}).sort(by('date'));
+  var h=dl([['Status',chip(fStatus(f))],['Farmer',esc(fa.name)],['Phone',tel(fa.phone)],['Village',esc(fa.village||'')],['Field',esc(f.name||'')],['Crop / residue',esc(f.crop||'')],['Acres',fmt(f.acres)],
+    ['Harvest date',f.harvestDate?fmtDate(f.harvestDate)+' ('+esc((f.harvestSure||'Tentative').toLowerCase())+')':''],['Machines can enter',readyDate(f)?fmtDate(readyDate(f)):''],
+    ['Geotag',pos?pos[0]+', '+pos[1]+' &nbsp; '+nav(pos):'Not captured'],['Fence',fence?f.boundary.length+' corners, '+F.r2(F.polyAcres(f.boundary))+' acres':'Not marked'],['Notes',esc(f.notes||'')]]);
+  if(pos||fence)h+='<div class="map"></div>';
+  h+='<h3>Bales</h3>'+dl([['Made',fmt(made,0)],['Collected',fmt(m.coll[f.id]||0,0)],['Still in field',fmt(made-(m.coll[f.id]||0),0)],['Payable to farmer',inr(m.pay[f.id]||0)]]);
+  if(jobs.length)h+='<h3>Job cards</h3>'+dl(jobs.map(function(j){return [fmtDate(j.date),esc(j.operation+', '+(mName(j.machineId)||'no machine'))+' '+chip(j.status)+(j.status==='Done'?' '+fmt(jobHrs(j),2)+' h'+(num(j.bales)?', '+fmt(j.bales,0)+' bales':''):'')];}));
+  F.openView({title:fLabel(f),html:h,onEdit:function(){editField(id);},mount:function(el){
+    var box=$('.map',el);if(!box)return;
+    var map=F.mkMap(box,pos||F.centroid(f.boundary),16);if(!map)return;
+    F.setModalCleanup(function(){F.dropMap(map);});
+    if(fence){var pg=L.polygon(f.boundary,{color:'#FFD43B',weight:3,fillOpacity:.25}).addTo(map);map.fitBounds(pg.getBounds(),{padding:[20,20],animate:false});}
+    if(pos)L.marker(pos,{icon:F.pinIcon('G','#B3261E'),interactive:false}).addTo(map);
+  }});
+}
+function jobBefore(r){
+  if(!r.no)r.no=F.code('JC');
+  if(num(r.bales)&&!r.baleSize)r.baleSize=jobSize(r);
+  if(r.status==='Done'){
+    var m=F.get('machines',r.machineId);
+    if(m&&num(r.hmEnd)>num(m.hourMeter)){m.hourMeter=num(r.hmEnd);F.put('machines',m);}
+  }
+}
+
+/* pickups repeater on the trip form */
+function pkRender(){return '<div data-pk></div><button type="button" class="btn sm" data-pk-add>+ Add field</button><div class="hint" data-pk-total></div>';}
+function pkMount(el,rec){
+  var m=M(),fields=F.mine('fields').filter(function(f){
+    return ((m.made[f.id]||0)-(m.coll[f.id]||0))>0||(rec.pickups||[]).some(function(p){return p.fieldId===f.id;});});
+  function row(p){
+    var d=document.createElement('div');d.className='pk-row';
+    d.innerHTML='<select><option value="">Field</option>'+fields.map(function(f){var bal=(m.made[f.id]||0)-(m.coll[f.id]||0)+(rec.id?sum((rec.pickups||[]).filter(function(q){return q.fieldId===f.id;}),function(q){return q.bales;}):0);
+      return '<option value="'+f.id+'"'+(p.fieldId===f.id?' selected':'')+'>'+esc(fLabel(f))+' (in field: '+bal+')</option>';}).join('')+'</select>'+
+      '<input type="number" inputmode="numeric" placeholder="Bales" value="'+esc(p.bales||'')+'">';
+    $('[data-pk]',el).appendChild(d);
+  }
+  function total(){$('[data-pk-total]',el).textContent='Total loaded: '+sum($$('.pk-row input',el),function(i){return i.value;})+' bales'+(fields.length?'':'. No field has bales waiting; log baling job cards first.');}
+  (rec.pickups&&rec.pickups.length?rec.pickups:[{}]).forEach(row);
+  $('[data-pk-add]',el).onclick=function(){row({});};
+  el.addEventListener('input',total);total();
+}
+function pkRead(el,out,form){
+  out.pickups=$$('.pk-row',el).map(function(r){return {fieldId:$('select',r).value,bales:num($('input',r).value)};}).filter(function(p){return p.fieldId&&p.bales>0;});
+  return true;
+}
+
+/* ---------- field form with geotag and fence ---------- */
+function editField(id,defaults){
+  var rec=id?F.get('fields',id):Object.assign({crop:(F.plant()||{}).feedstock||CROPS[0],harvestSure:'Tentative',state:'Active',boundary:[]},defaults||{});
+  if(!rec)return;
+  var geo={pts:(rec.boundary||[]).map(function(p){return [p[0],p[1]];})};
+  F.openForm({title:id?'Edit field':'Capture farm',rec:rec,fields:[
+    {k:'farmerSel',label:'Farmer',type:'custom',render:function(){
+      return '<select name="farmerSel"><option value="">+ New farmer</option>'+farmerOpts().map(function(o){return '<option value="'+o[0]+'"'+(rec.farmerId===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>'+
+        '<div data-newf style="margin-top:8px;display:grid;gap:8px"><input name="nfName" placeholder="Farmer name *"><div class="inline"><input name="nfPhone" type="tel" placeholder="Phone"><input name="nfVillage" placeholder="Village"></div><div class="inline"><input name="nfAcc" inputmode="numeric" placeholder="Bank account no."><input name="nfIfsc" placeholder="IFSC code"></div><div class="hint">Bank details let us pay the farmer by direct transfer. Bank name and UPI can be added later under Farmers.</div></div>';},
+      mount:function(el){var s=$('select',el),box=$('[data-newf]',el);function sync(){box.style.display=s.value?'none':'grid';}s.onchange=sync;sync();},
+      read:function(el,out){var s=$('select',el).value;
+        if(s){out.farmerId=s;return true;}
+        var n=$('[name=nfName]',el).value.trim();if(!n){if(rec.id&&rec.farmerId){out.farmerId=rec.farmerId;return true;}return false;}
+        out._newFarmer={name:n,phone:$('[name=nfPhone]',el).value.trim(),village:$('[name=nfVillage]',el).value.trim(),accNo:$('[name=nfAcc]',el).value.replace(/\s/g,''),ifsc:$('[name=nfIfsc]',el).value.toUpperCase().replace(/\s/g,'')};return true;}},
+    {k:'name',label:'Field name / survey no.',half:1,ph:'North plot'},
+    {k:'crop',label:'Crop / residue',type:'select',opts:CROPS,req:1,half:1},
+    {k:'acres',label:'Acres',type:'number',req:1,half:1},
+    {k:'harvestDate',label:'Tentative harvest date',type:'date',half:1},
+    {k:'harvestSure',label:'Harvest date is',type:'select',opts:['Tentative','Confirmed'],req:1,half:1},
+    {k:'state',label:'Field state',type:'select',opts:['Active','Dropped'],req:1,half:1},
+    {k:'geo',label:'Geotag and fence',type:'custom',render:function(){
+      return '<div class="inline"><input name="lat" inputmode="decimal" placeholder="Latitude" value="'+esc(rec.lat)+'"><input name="lng" inputmode="decimal" placeholder="Longitude" value="'+esc(rec.lng)+'"><button type="button" class="btn sm" data-g="here">Use my GPS</button></div>'+
+        '<div class="hint">Geotag is the field entry point machines drive to. Stand there and tap Use my GPS.</div>'+
+        '<div class="map" style="margin-top:8px"></div>'+
+        '<div class="row-btns" style="margin-top:8px"><button type="button" class="btn sm pri" data-g="walk">Add corner at my GPS</button><button type="button" class="btn sm" data-g="undo">Undo corner</button><button type="button" class="btn sm warn" data-g="clear">Clear fence</button></div>'+
+        '<div class="hint" data-g="info"></div>';},
+      mount:function(el,r,form){geoMount(el,geo,form);},
+      read:function(el,out){var la=$('[name=lat]',el).value.trim(),ln=$('[name=lng]',el).value.trim();out.lat=la===''?'':num(la);out.lng=ln===''?'':num(ln);out.boundary=geo.pts;return true;}},
+    {k:'notes',label:'Notes (access road, wet patches, power lines)',type:'textarea'}],
+    onSave:function(v){
+      if(v._newFarmer){v.farmerId=F.put('farmers',Object.assign({plantId:F.plantId()},v._newFarmer)).id;}
+      delete v._newFarmer;delete v.farmerSel;delete v.geo;
+      var r=Object.assign({},rec,v);if(!r.plantId)r.plantId=F.plantId();
+      if(!has(r.lat)&&r.boundary.length){var c=F.centroid(r.boundary);r.lat=+c[0].toFixed(6);r.lng=+c[1].toFixed(6);}
+      F.put('fields',r);render();F.toast('Field saved');},
+    canDelete:function(){return inUse('fields',id);},
+    onDelete:id?function(){F.del('fields',id);render();}:null});
+}
+function geoMount(el,geo,form){
+  var latI=$('[name=lat]',el),lngI=$('[name=lng]',el),info=$('[data-g=info]',el),acresI=form.elements.acres,autoAcres=null;
+  var pl=ppos(F.plant()),start=(latI.value&&lngI.value)?[num(latI.value),num(lngI.value)]:(geo.pts.length?F.centroid(geo.pts):pl);
+  var map=F.mkMap($('.map',el),start,start?(start===pl?13:17):5),layer=map?L.layerGroup().addTo(map):null;
+  if(map)F.setModalCleanup(function(){F.dropMap(map);});
+  function draw(){
+    var n=geo.pts.length,ac=F.polyAcres(geo.pts);
+    info.textContent=n?(n+' corner'+(n>1?'s':'')+(n>=3?' · fenced area '+F.r2(ac)+' acres':' · add at least 3 to close the fence')+'. Drag a corner to adjust.'):'No fence yet. Tap the map at each corner, or walk the boundary and tap Add corner at my GPS at each turn.';
+    if(n>=3&&(acresI.value===''||acresI.value===String(autoAcres))){autoAcres=F.r2(ac);acresI.value=autoAcres;}
+    if(!layer)return;
+    layer.clearLayers();
+    if(n>=2)(n>=3?L.polygon(geo.pts,{color:'#FFD43B',weight:3,fillOpacity:.25}):L.polyline(geo.pts,{color:'#FFD43B',weight:3})).addTo(layer);
+    geo.pts.forEach(function(p,i){
+      var mk=L.marker(p,{icon:F.vtxIcon(),draggable:true}).addTo(layer);
+      mk.on('dragend',function(){var ll=mk.getLatLng();geo.pts[i]=[+ll.lat.toFixed(6),+ll.lng.toFixed(6)];draw();});
+    });
+    if(latI.value&&lngI.value)L.marker([num(latI.value),num(lngI.value)],{icon:F.pinIcon('G','#B3261E'),interactive:false}).addTo(layer);
+  }
+  function add(p){geo.pts.push(p);draw();}
+  if(map)map.on('click',function(e){add([+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)]);});
+  el.addEventListener('click',function(e){
+    var b=e.target.closest('[data-g]');if(!b||b.tagName!=='BUTTON')return;
+    var a=b.dataset.g;
+    if(a==='undo'){geo.pts.pop();draw();}
+    else if(a==='clear'){if(!geo.pts.length)return;F.confirmBox('Remove the whole fence?',function(){geo.pts.length=0;draw();},'Remove');}
+    else F.gps(function(p,acc){
+      if(a==='here'){latI.value=p[0];lngI.value=p[1];F.toast('Geotag set, accuracy about '+acc+' m');draw();}
+      else{add(p);F.toast('Corner '+geo.pts.length+' added, accuracy about '+acc+' m');}
+      if(map)map.setView(p,Math.max(map.getZoom(),18),{animate:false});
+    });
+  });
+  latI.onchange=lngI.onchange=draw;
+  draw();
+}
+
+function previewNote(){return F.EMBED?'<div class="note">You are in the Claude preview. GPS capture and satellite imagery are switched off here, and data stays in this browser only. Everything else works: enter coordinates by hand and draw fences by tapping the map.</div>':'';}
+
+/* ---------- views ---------- */
+var VIEW={},AFTER={};
+function head(t,sub,btns){return '<div class="head"><div class="grow"><h1>'+esc(t)+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="row-btns">'+(btns||'')+'</div></div>';}
+function btn(label,act,attrs,cls){return '<button class="btn '+(cls||'')+'" data-act="'+act+'" '+(attrs||'')+'>'+esc(label)+'</button>';}
+function seg(tab,items){return '<div class="seg">'+items.map(function(i){return '<a data-sub="'+i[0]+'" class="'+(ui.sub[tab]===i[0]?'on':'')+'">'+esc(i[1])+'</a>';}).join('')+'</div>';}
+function kpi(label,val,small){return '<div class="kpi"><span>'+esc(label)+'</span><b>'+val+'</b>'+(small?'<small>'+small+'</small>':'')+'</div>';}
+function empty(msg){return '<div class="empty">'+msg+'</div>';}
+function tel(p){return p?'<a href="tel:'+esc(String(p).replace(/[^\d+]/g,''))+'">'+esc(p)+'</a>':'';}
+function nav(p){return p?'<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p[0]+','+p[1]+'">Navigate</a>':'';}
+
+VIEW.dash=function(){
+  var p=F.plant();
+  if(!p)return head('CBG feedstock aggregation','Start by adding a CBG plant where Buyofuel holds an order.',btn('Add CBG plant','edit','data-t="plants"','pri'))+
+    '<div class="card"><h2>What this pilot covers</h2><p class="sub">Farm capture with geotag and fence, harvest calendar, machine sets, daily routing, job cards, diesel and maintenance logs, bale count, billing and transport.</p>'+'<div class="row-btns">'+(window.VJW?btn('Load Vijayawada machines and operators','seed','','pri'):'')+btn('Load sample data to explore','sample')+'</div></div>'+previewNote();
+  var fields=F.mine('fields'),m=M(),trips=F.mine('trips'),t=today();
+  var delivered=trips.filter(function(x){return x.status==='Delivered'&&toPlant(x);}),tons=sum(delivered,function(x){return tripTonnes(x).t;});
+  var made=sum(fields,function(f){return m.made[f.id]||0;}),coll=sum(fields,function(f){return m.coll[f.id]||0;});
+  var transit=sum(trips.filter(function(x){return x.status!=='Delivered';}),tripBales);
+  var acres=sum(fields,function(f){return f.state==='Dropped'?0:f.acres;});
+  var baledAc=sum(fields.filter(function(f){var s=fStatus(f);return s==='Baled'||s==='Cleared';}),function(f){return f.acres;});
+  var overdue=fields.filter(function(f){return isOpen(f)&&readyDate(f)&&readyDate(f)<t;});
+  var pct=num(p.orderQty)?Math.min(100,tons/num(p.orderQty)*100):0;
+  var h=head(p.name,esc([p.location,p.orderRef&&('Order '+p.orderRef),p.feedstock].filter(Boolean).join(' · ')));
+  h+='<div class="card"><h2>Order progress</h2><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+fmt(tons)+' t delivered</b><span class="muted">of '+fmt(p.orderQty,0)+' t ordered'+(p.orderEnd?', supply until '+fmtDate(p.orderEnd):'')+'</span></div><div class="bar big"><i style="width:'+pct+'%"></i></div>'+
+    '<span class="muted">'+fmt(pct,0)+'% done. Bales made so far are about '+fmt(made*num(p.baleKg)/1000)+' t at '+fmt(p.baleKg,0)+' kg a bale.</span></div>';
+  h+='<div class="grid four">'+kpi('Farmers',F.mine('farmers').length)+kpi('Fields',fields.length,fmt(acres)+' acres registered')+kpi('Acres baled',fmt(baledAc),fmt(acres?baledAc/acres*100:0,0)+'% of registered')+
+    kpi('Bales made',fmt(made,0))+kpi('Bales in fields',fmt(made-coll,0),'waiting for pickup')+kpi('Bales in dump yards',fmt(sum(F.mine('yards'),function(y){return yardStock(y.id).bal;}),0),'waiting for plant vehicles')+kpi('Bales on the road',fmt(transit,0))+kpi('Bales delivered',fmt(sum(delivered,function(x){return gotBales(x);}),0))+'</div>';
+  // today and tomorrow
+  h+='<div class="cols">';
+  [t,F.addDays(t,1)].forEach(function(d,i){
+    var r=routeFor(d),tl=r?timeline(r):[],n=sum(tl,function(x){return x.rows.length;});
+    h+='<div class="card"><h2>'+(i?'Tomorrow':'Today')+', '+fmtDate(d)+'</h2>'+(n?'<ul class="list">'+tl.filter(function(x){return x.rows.length;}).map(function(x){
+      return '<li style="padding:8px 0"><span class="swatch" style="background:'+x.color+';margin-top:5px"></span><div class="main"><div class="t">'+esc(x.set.name)+'</div><div class="m">'+x.rows.length+' fields, '+fmt(x.acres)+' ac, '+F.minToHM(x.start)+' to '+F.minToHM(x.end)+'</div></div></li>';}).join('')+'</ul>':'<p class="sub">No route planned.</p>')+
+      btn(n?'Open route':'Plan route','goRoute','data-d="'+d+'"','sm')+'</div>';
+  });
+  h+='</div>';
+  // attention
+  var al=[];
+  if(overdue.length)al.push('<li><div class="main"><div class="t">'+overdue.length+' fields are ready and not scheduled</div><div class="m">'+fmt(sum(overdue,function(f){return f.acres;}))+' acres past their machine date</div></div><div class="side">'+btn('Harvest','go','data-tab="harvest"','sm')+'</div></li>');
+  myMachines().forEach(function(x){var s=serviceState(x);
+    if(x.status==='Under maintenance')al.push('<li><div class="main"><div class="t">'+esc(mName(x.id))+' is under maintenance</div></div></li>');
+    else if(s&&s.due)al.push('<li><div class="main"><div class="t">'+esc(mName(x.id))+' is due for service</div><div class="m">'+fmt(s.hrs)+' h since last service, interval '+fmt(x.serviceEvery,0)+' h</div></div></li>');});
+  var openJobs=F.mine('jobs').filter(function(j){return j.status==='In progress'||(j.status==='Planned'&&j.date<t);});
+  if(openJobs.length)al.push('<li><div class="main"><div class="t">'+openJobs.length+' job card'+(openJobs.length===1?' needs':'s need')+' closing</div><div class="m">In progress, or planned for a past date</div></div><div class="side">'+btn('Job cards','go','data-tab="jobs"','sm')+'</div></li>');
+  var lying=fields.filter(function(f){return (m.made[f.id]||0)-(m.coll[f.id]||0)>0&&m.lastBale[f.id]&&F.dayDiff(m.lastBale[f.id],t)>=3;});
+  if(lying.length)al.push('<li><div class="main"><div class="t">Bales lying 3+ days in '+lying.length+' field'+(lying.length===1?'':'s')+'</div></div><div class="side">'+btn('Bales','go','data-tab="bales"','sm')+'</div></li>');
+  h+='<div class="card tight"><div style="padding:14px 14px 4px"><h2>Needs attention</h2></div>'+(al.length?'<ul class="list">'+al.join('')+'</ul>':empty('Nothing flagged.'))+'</div>';
+  return h;
+};
+
+/* ----- farms ----- */
+VIEW.farms=function(){
+  var sub=ui.sub.farms,h=head('Farms','Farmer, field, geotag and fence for every plot feeding this plant.',btn('Capture farm','newField','','pri'));
+  h+=seg('farms',[['fields','Fields'],['farmers','Farmers'],['map','Map']]);
+  if(sub==='map')return h+'<div class="card"><div class="map tall" id="farmMap"></div><div class="legend">'+[['#868E96','Registered'],['#1A75DA','Harvest confirmed'],['#F59F00','Scheduled / in operation'],['#2F9E44','Baled / cleared']].map(function(x){return '<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>';}).join('')+'</div></div>';
+  if(sub==='farmers'){
+    var fs=F.mine('farmers').sort(by('name')),fl=F.mine('fields');
+    return h+'<div class="card tight">'+(fs.length?'<ul class="list">'+fs.map(function(x){var mine=fl.filter(function(f){return f.farmerId===x.id;});
+      return '<li class="click" data-act="edit" data-t="farmers" data-id="'+x.id+'"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="m">'+esc(x.village||'')+' '+tel(x.phone)+'</div></div><div class="side"><span class="chip">'+mine.length+' field'+(mine.length===1?'':'s')+', '+fmt(sum(mine,function(f){return f.acres;}))+' ac</span>'+btn('Add field','newField','data-farmer="'+x.id+'"','sm')+'</div></li>';}).join('')+'</ul>':empty('No farmers yet. Tap Capture farm.'))+'</div>';
+  }
+  h+='<div class="tools"><input type="search" data-q placeholder="Search farmer, phone, village, field" value="'+esc(ui.q)+'"><select data-chg="fstatus"><option value="">All statuses</option>'+['Registered','Harvest confirmed','Scheduled','In operation','Baled','Cleared','Dropped'].map(function(s){return '<option'+(ui.fStatus===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>';
+  return h+'<div class="card tight" id="lst">'+fieldList()+'</div>';
+};
+function fieldList(){
+  var q=ui.q.toLowerCase(),rows=F.mine('fields').filter(function(f){
+    var fa=farmerOf(f);
+    if(ui.fStatus&&fStatus(f)!==ui.fStatus)return false;
+    return !q||[fa.name,fa.phone,fa.village,f.name,f.crop].join(' ').toLowerCase().indexOf(q)>=0;
+  }).sort(function(a,b){return (a.harvestDate||'9')<(b.harvestDate||'9')?-1:1;});
+  if(!rows.length)return empty(F.mine('fields').length?'No field matches.':'No fields yet. Tap Capture farm while standing at the field.');
+  var tot=sum(rows,function(f){return f.acres;});
+  return '<ul class="list">'+rows.map(function(f){var fa=farmerOf(f),fence=f.boundary&&f.boundary.length>=3;
+    return '<li class="click" data-act="editField" data-id="'+f.id+'"><div class="main"><div class="t">'+esc(fLabel(f))+'</div><div class="m">'+esc([fa.village,fmt(f.acres)+' ac',f.crop].filter(Boolean).join(' · '))+'</div>'+
+      '<div class="m">'+(f.harvestDate?'Harvest '+fmtDate(f.harvestDate)+(f.harvestSure==='Confirmed'?'':' (tentative)'):'<span style="color:var(--stop)">No harvest date</span>')+' · '+(fence?'Fenced':(fpos(f)?'Geotag only':'<span style="color:var(--stop)">No location</span>'))+'</div></div>'+
+      '<div class="side">'+chip(fStatus(f))+'<span class="m">'+tel(fa.phone)+'</span></div></li>';}).join('')+
+    '</ul><div class="empty" style="padding:10px">'+rows.length+' fields, '+fmt(tot)+' acres</div>';
+}
+function statusColor(s){return s==='Baled'||s==='Cleared'?'#2F9E44':s==='Scheduled'||s==='In operation'?'#F59F00':s==='Harvest confirmed'?'#1A75DA':'#868E96';}
+AFTER.farms=function(){
+  if(ui.sub.farms!=='map')return;
+  var p=F.plant(),pp=ppos(p),map=F.mkMap($('#farmMap'),pp,12);if(!map)return;
+  var pts=[];
+  if(pp){L.marker(pp,{icon:F.pinIcon('P','#12233A')}).addTo(map).bindPopup(esc(p.name));pts.push(pp);}
+  F.mine('yards').forEach(function(y){var q=ppos(y);if(q){L.marker(q,{icon:F.pinIcon('Y','#8E44AD')}).addTo(map).bindPopup('<b>Dump yard: '+esc(y.name)+'</b><br>'+fmt(yardStock(y.id).bal,0)+' bales in stock');pts.push(q);}});
+  F.mine('bases').forEach(function(b){var q=ppos(b);if(q){L.marker(q,{icon:F.pinIcon('B','#0B7285')}).addTo(map).bindPopup('<b>Equipment base: '+esc(b.name)+'</b><br>Machines are kept here at night');pts.push(q);}});
+  F.mine('fields').forEach(function(f){
+    var s=fStatus(f),c=statusColor(s),pos=fpos(f),pop='<b>'+esc(fLabel(f))+'</b><br>'+fmt(f.acres)+' ac, '+esc(f.crop||'')+'<br>'+esc(s)+(f.harvestDate?'<br>Harvest '+fmtDate(f.harvestDate):'');
+    if(f.boundary&&f.boundary.length>=3)L.polygon(f.boundary,{color:c,weight:2,fillOpacity:.35}).addTo(map).bindPopup(pop);
+    if(pos){L.circleMarker(pos,{radius:6,color:'#fff',weight:2,fillColor:c,fillOpacity:1}).addTo(map).bindPopup(pop);pts.push(pos);}
+  });
+  if(pts.length>1)map.fitBounds(pts,{padding:[30,30],animate:false});
+};
+
+/* ----- harvest ----- */
+VIEW.harvest=function(){
+  var t=today(),sets=F.mine('sets'),cap=sum(sets,function(s){return (num(s.acresPerHour)||1.5)*(num(s.shiftHours)||10);});
+  var fields=F.mine('fields').filter(function(f){var s=fStatus(f);return s==='Registered'||s==='Harvest confirmed'||s==='Scheduled';});
+  var p=F.plant(),dry=has(p.dryDays)?num(p.dryDays):1;
+  var h=head('Harvest calendar','Fields by the day machines can enter (harvest date plus '+dry+' drying day'+(dry===1?'':'s')+'). Fleet capacity: '+fmt(cap)+' acres a day across '+sets.length+' set'+(sets.length===1?'':'s')+'.');
+  if(!fields.length)return h+'<div class="card">'+empty('No open fields. Capture farms with a tentative harvest date.')+'</div>';
+  var groups=[],seen={};
+  function grp(key,label,list,date){if(list.length)groups.push({key:key,label:label,list:list,date:date});list.forEach(function(f){seen[f.id]=1;});}
+  grp('od','Ready and not scheduled (overdue)',fields.filter(function(f){return readyDate(f)&&readyDate(f)<t&&isOpen(f);}),t);
+  for(var i=0;i<14;i++){(function(d){grp(d,(i===0?'Today, ':i===1?'Tomorrow, ':'')+fmtDate(d),fields.filter(function(f){return !seen[f.id]&&readyDate(f)===d;}),d);})(F.addDays(t,i));}
+  grp('later','Later',fields.filter(function(f){return !seen[f.id]&&readyDate(f)>F.addDays(t,13);}));
+  grp('past','Scheduled, from earlier dates',fields.filter(function(f){return !seen[f.id]&&readyDate(f);}));
+  grp('none','No harvest date yet',fields.filter(function(f){return !seen[f.id];}));
+  groups.forEach(function(g){
+    var ac=sum(g.list,function(f){return f.acres;}),over=cap&&ac>cap&&g.date;
+    h+='<div class="setbox"><header><b>'+esc(g.label)+'</b><span class="chip '+(over?'stop':'')+'">'+g.list.length+' field'+(g.list.length===1?'':'s')+', '+fmt(ac)+' ac'+(cap&&g.date?', '+fmt(ac/cap)+' fleet-days':'')+'</span><span style="flex:1"></span>'+(g.date?btn('Plan '+fmtDate(g.date),'goRoute','data-d="'+g.date+'"','sm'):'')+'</header>'+
+      g.list.sort(by('harvestDate')).map(function(f){var fa=farmerOf(f);
+        return '<div class="stop-row"><div class="main" style="flex:1;min-width:0"><div class="click" data-act="editField" data-id="'+f.id+'"><b>'+esc(fLabel(f))+'</b> <span class="muted">'+esc([fa.village,fmt(f.acres)+' ac'].filter(Boolean).join(' · '))+'</span></div><div style="margin-top:4px">'+chip(fStatus(f))+' '+(f.harvestSure==='Confirmed'?'':'<span class="chip">tentative</span>')+'</div></div>'+
+          '<div class="tools" style="margin:0"><input type="date" aria-label="Harvest date" data-chg="hdate" data-id="'+f.id+'" value="'+esc(f.harvestDate||'')+'"></div></div>';}).join('')+'</div>';
+  });
+  return h;
+};
+
+/* ----- machines ----- */
+VIEW.machines=function(){
+  var sub=ui.sub.machines,add={fleet:['Add machine','machines'],sets:['Add set','sets'],ops:['Add operator','operators'],diesel:['Log diesel','diesel'],bases:['Add base','bases']}[sub];
+  var h=head('Machines','Vehicles, implements, sets, operators and diesel.',btn(add[0],'edit','data-t="'+add[1]+'"','pri'))+seg('machines',[['fleet','Fleet'],['sets','Sets'],['bases','Bases'],['ops','Operators'],['diesel','Diesel']]);
+  if(sub==='fleet'){
+    var ms=F.all('machines').sort(function(a,b){return MTYPES.indexOf(a.type)-MTYPES.indexOf(b.type)||(a.code<b.code?-1:1);}),wk=F.addDays(today(),-6);
+    if(!ms.length)return h+'<div class="card">'+empty('No machines yet.')+'</div>';
+    return h+'<div class="card tight"><div class="tbl-wrap"><table><thead><tr><th>Machine</th><th>Make / model</th><th>Reg / serial</th><th>Operator</th><th>At</th><th class="n">Hour meter</th><th class="n">Hrs, 7 days</th><th class="n">Hrs logged</th><th>Service</th><th>Status</th></tr></thead><tbody>'+
+      ms.map(function(m){var s=serviceState(m),tr=m.tractorId?' with '+esc(nm('machines',m.tractorId,'code')):'';
+        return '<tr class="click" data-act="edit" data-t="machines" data-id="'+m.id+'"><td><b>'+esc(m.code)+'</b><br><span class="muted">'+esc(m.type)+tr+'</span></td><td>'+esc([m.make,m.model].filter(Boolean).join(' '))+'<br><span class="muted">'+esc(m.ownership||'')+(m.vendor?', '+esc(m.vendor):'')+'</span></td><td class="mono">'+esc(m.regNo||m.serial||'')+'</td><td>'+esc(nm('operators',m.operatorId))+'</td><td>'+esc(nm('plants',m.plantId))+'</td><td class="n">'+(has(m.hourMeter)?fmt(m.hourMeter):'')+'</td><td class="n">'+fmt(machineHours(m.id,wk))+'</td><td class="n">'+fmt(machineHours(m.id))+'</td><td>'+(s?(s.due?'<span class="chip stop">Due</span>':'<span class="muted">in '+fmt(num(m.serviceEvery)-s.hrs,0)+' h</span>'):'')+'</td><td>'+chip(m.status||'Available')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  }
+  if(sub==='sets'){
+    var ss=F.mine('sets').sort(by('name'));
+    if(!ss.length)return h+'<div class="card">'+empty('No machine sets at this plant. A set is the group that moves together: slasher, raker, baler and their tractors.')+'</div>';
+    return h+'<div class="card tight"><ul class="list">'+ss.map(function(s,i){var down=(s.machineIds||[]).filter(function(id){return nm('machines',id,'status')==='Under maintenance';});
+      return '<li class="click" data-act="edit" data-t="sets" data-id="'+s.id+'"><span class="swatch" style="background:'+COLORS[i%COLORS.length]+';margin-top:5px"></span><div class="main"><div class="t">'+esc(s.name)+'</div><div class="m">'+esc((s.machineIds||[]).map(mName).filter(Boolean).join(', ')||'No machines picked')+'</div><div class="m">In-charge: '+esc(nm('operators',s.operatorId)||'not set')+' · Night halt: '+esc(baseName(s))+'</div></div><div class="side"><span class="chip">'+fmt(s.acresPerHour)+' ac/h, '+esc(s.shiftStart||'06:00')+' for '+fmt(s.shiftHours)+' h</span>'+(down.length?'<span class="chip stop">'+down.length+' under maintenance</span>':'')+'</div></li>';}).join('')+'</ul></div>';
+  }
+  if(sub==='ops'){
+    var os=F.all('operators').sort(by('name')),t=today();
+    if(!os.length)return h+'<div class="card">'+empty('No operators yet.')+'</div>';
+    return h+'<div class="card tight"><ul class="list">'+os.map(function(o){var hrs=sum(F.all('jobs').filter(function(j){return j.operatorId===o.id&&j.status==='Done';}),jobHrs),exp=o.licenceExpiry&&o.licenceExpiry<F.addDays(t,30);
+      return '<li class="click" data-act="edit" data-t="operators" data-id="'+o.id+'"><div class="main"><div class="t">'+esc(o.name)+'</div><div class="m">'+esc(o.role||'')+' '+tel(o.phone)+'</div>'+(o.licenceNo?'<div class="m">Licence '+esc(o.licenceNo)+(o.licenceExpiry?', valid until '+fmtDate(o.licenceExpiry):'')+'</div>':'')+'</div><div class="side"><span class="chip">'+fmt(hrs)+' h logged</span>'+(exp?'<span class="chip stop">Licence '+(o.licenceExpiry<t?'expired':'expiring')+'</span>':'')+'</div></li>';}).join('')+'</ul></div>';
+  }
+  if(sub==='bases'){
+    var bs=F.mine('bases').sort(by('name')),allSets=F.mine('sets');
+    h+='<div class="note info">An equipment base is where machines are parked at night. Each set is tied to a base, and its route starts there in the morning and ends back there, with the drive counted in the day.</div>';
+    if(!bs.length)return h+'<div class="card">'+empty('No equipment base yet. Until you add one, routes start and end at the plant.')+'</div>';
+    return h+'<div class="card tight"><ul class="list">'+bs.map(function(b){var ss=allSets.filter(function(s){return s.baseId===b.id;}),n=sum(ss,function(s){return (s.machineIds||[]).length;});
+      return '<li class="click" data-act="edit" data-t="bases" data-id="'+b.id+'"><div class="main"><div class="t">'+esc(b.name)+'</div><div class="m">'+esc([b.location,b.caretaker].filter(Boolean).join(', '))+' '+tel(b.phone)+'</div><div class="m">'+(ss.length?'Sets: '+esc(ss.map(function(s){return s.name;}).join(', ')):'No set tied to this base yet. Open a set and pick it.')+'</div></div><div class="side"><span class="chip '+(ppos(b)?(n?'go':''):'stop')+'">'+(ppos(b)?fmt(n,0)+' machine'+(n===1?'':'s'):'No coordinates')+'</span>'+nav(ppos(b))+'</div></li>';}).join('')+'</ul></div>';
+  }
+  var ds=F.mine('diesel').sort(by('date',true)),per={};
+  ds.forEach(function(d){var x=per[d.machineId]=per[d.machineId]||{l:0,amt:0};x.l+=num(d.litres);x.amt+=num(d.litres)*num(d.rate);});
+  if(!ds.length)return h+'<div class="card">'+empty('No diesel logged at this plant.')+'</div>';
+  var first=ds[ds.length-1].date;
+  h+='<div class="card tight"><div class="tbl-wrap"><table><thead><tr><th>Machine</th><th class="n">Litres</th><th class="n">Amount</th><th class="n">Hours run</th><th class="n">Litres / hour</th></tr></thead><tbody>'+Object.keys(per).map(function(id){var hrs=machineHours(id,first);
+    return '<tr><td><b>'+esc(mName(id)||'(removed)')+'</b></td><td class="n">'+fmt(per[id].l)+'</td><td class="n">'+inr(per[id].amt)+'</td><td class="n">'+fmt(hrs)+'</td><td class="n">'+(hrs?fmt(per[id].l/hrs):'')+'</td></tr>';}).join('')+
+    '</tbody><tfoot><tr><td>Total since '+fmtDate(first)+'</td><td class="n">'+fmt(sum(ds,function(d){return d.litres;}))+'</td><td class="n">'+inr(sum(ds,function(d){return num(d.litres)*num(d.rate);}))+'</td><td></td><td></td></tr></tfoot></table></div></div>';
+  return h+'<div class="card tight"><ul class="list">'+ds.map(function(d){return '<li class="click" data-act="edit" data-t="diesel" data-id="'+d.id+'"><div class="main"><div class="t">'+esc(mName(d.machineId))+'</div><div class="m">'+fmtDate(d.date)+' · '+esc([d.source,d.filledBy,d.billNo&&('slip '+d.billNo)].filter(Boolean).join(' · '))+(has(d.hourMeter)?' · meter '+fmt(d.hourMeter):'')+'</div></div><div class="side"><b>'+fmt(d.litres)+' L</b><span class="m">'+(num(d.rate)?inr(num(d.litres)*num(d.rate)):'')+'</span></div></li>';}).join('')+'</ul></div>';
+};
+
+/* ----- routing ----- */
+function routeId(d){return 'r_'+F.plantId()+'_'+d;}
+function routeFor(d,create){
+  var r=F.get('routes',routeId(d));
+  if(!r&&create)r={id:routeId(d),plantId:F.plantId(),date:d,stops:[]};
+  if(r)r.stops=(r.stops||[]).filter(function(s){var f=F.get('fields',s.fieldId);return f&&f.state!=='Dropped'&&F.get('sets',s.setId);});
+  return r;
+}
+function baseOf(s){return (s.baseId&&F.get('bases',s.baseId))||null;}
+function setBase(s){var q=ppos(baseOf(s));if(q)return q;if(num(s.baseLat)&&num(s.baseLng))return [num(s.baseLat),num(s.baseLng)];return ppos(F.get('plants',s.plantId));}
+function baseName(s){var b=baseOf(s);return b?b.name:(num(s.baseLat)&&num(s.baseLng)?'night halt':'the plant');}
+function backLeg(a,b){if(!a||!b)return {km:0,min:0};var km=F.hav(a,b)*ROADF;return {km:km,min:km/SPEED*60};}
+function leg(a,b){if(!a||!b)return {km:0,min:SETUP,unk:true};var km=F.hav(a,b)*ROADF;return {km:km,min:km/SPEED*60+SETUP};}
+function workMin(f,s){return num(f.acres)/(num(s.acresPerHour)||1.5)*60;}
+function timeline(route){
+  return F.mine('sets').sort(by('name')).map(function(s,si){
+    var home=setBase(s),pos=home,start=F.hmToMin(s.shiftStart||'06:00'),t=start,limit=(num(s.shiftHours)||10)*60,rows=[],acres=0;
+    route.stops.forEach(function(st,idx){
+      if(st.setId!==s.id)return;
+      var f=F.get('fields',st.fieldId),p=fpos(f),lg=leg(pos,p),w=workMin(f,s);
+      rows.push({idx:idx,f:f,leg:lg,work:w,arrive:t+lg.min,fin:t+lg.min+w});
+      t+=lg.min+w;if(p)pos=p;acres+=num(f.acres);
+    });
+    var back=rows.length?backLeg(pos,home):{km:0,min:0};t+=back.min;
+    return {set:s,color:COLORS[si%COLORS.length],rows:rows,acres:acres,start:start,end:t,back:back,limit:limit,over:t-start>limit};
+  });
+}
+function candidates(d,route){
+  var inRoute={};(route?route.stops:[]).forEach(function(s){inRoute[s.fieldId]=1;});
+  var ready=[],other=[];
+  F.mine('fields').forEach(function(f){
+    if(inRoute[f.id])return;
+    var s=fStatus(f),rd=readyDate(f);
+    if((s==='Registered'||s==='Harvest confirmed')&&rd&&rd<=d)ready.push(f);
+    else if(s==='Registered'||s==='Harvest confirmed'||s==='In operation')other.push(f);
+  });
+  ready.sort(function(a,b){return readyDate(a)<readyDate(b)?-1:1;});
+  return {ready:ready,other:other};
+}
+function autoPlan(d){
+  var r=routeFor(d,true),sets=F.mine('sets').sort(by('name'));
+  r.stops=[];F.put('routes',r);memo=null; /* so fields on the old plan count as ready again */
+  var cand=candidates(d,r).ready.slice();
+  var st=sets.map(function(s){return {s:s,pos:setBase(s),home:setBase(s),t:0,limit:(num(s.shiftHours)||10)*60,n:0};});
+  var moved=true;
+  while(cand.length&&moved){
+    moved=false;
+    st.slice().sort(function(a,b){return a.t-b.t;}).some(function(x){
+      var best=-1,bs=Infinity,bc=0;
+      cand.forEach(function(f,i){
+        var c=leg(x.pos,fpos(f)).min+workMin(f,x.s);
+        if(x.t+c+backLeg(fpos(f)||x.pos,x.home).min>x.limit&&x.n>0)return;
+        var late=Math.min(5,Math.max(0,F.dayDiff(readyDate(f),d)));
+        var score=leg(x.pos,fpos(f)).min-late*12;
+        if(score<bs){bs=score;best=i;bc=c;}
+      });
+      if(best<0)return false;
+      var f=cand.splice(best,1)[0];
+      r.stops.push({setId:x.s.id,fieldId:f.id});
+      x.t+=bc;x.n++;if(fpos(f))x.pos=fpos(f);moved=true;return true;
+    });
+  }
+  F.put('routes',r);return cand.length;
+}
+VIEW.route=function(){
+  var d=ui.routeDate,p=F.plant(),sets=F.mine('sets').sort(by('name')),r=routeFor(d,true),tl=timeline(r),c=candidates(d,r);
+  if(!ui.addSet||!F.get('sets',ui.addSet))ui.addSet=sets.length?sets[0].id:'';
+  var n=r.stops.length,rel=F.dayDiff(today(),d),relTxt=rel===0?'Today':rel===1?'Tomorrow':rel===-1?'Yesterday':'';
+  var h=head('Routing',(relTxt?relTxt+', ':'')+fmtDate(d,true)+'. Which set goes to which field, in what order, and when it should finish.',
+    btn('Auto-plan','rAuto',sets.length?'':'disabled','pri')+btn('Create job cards','rJobs',n?'':'disabled')+btn('Share','rShare',n?'':'disabled')+btn('Clear','rClear',n?'':'disabled','warn'));
+  h+='<div class="tools">'+btn('‹','rDay','data-n="-1" aria-label="Previous day"')+'<input type="date" data-chg="rdate" value="'+d+'">'+btn('›','rDay','data-n="1" aria-label="Next day"')+btn('Today','goRoute','data-d="'+today()+'"')+btn('Tomorrow','goRoute','data-d="'+F.addDays(today(),1)+'"')+'</div>';
+  if(!sets.length)return h+'<div class="note">No machine sets at this plant yet. Add machines and group them into a set first.</div>'+btn('Go to machine sets','goSets','','pri');
+  if(!ppos(p))h+='<div class="note">This plant has no coordinates, so the first leg of each route has no travel time. Add them under Plants.</div>';
+  h+='<div class="cols wide-left"><div>';
+  tl.forEach(function(x){
+    var s=x.set;
+    h+='<div class="setbox"><header><span class="swatch" style="background:'+x.color+'"></span><b>'+esc(s.name)+'</b><span class="muted">'+esc(nm('operators',s.operatorId))+'</span><span style="flex:1"></span>'+
+      '<span class="chip '+(x.over?'stop':x.rows.length?'go':'')+'">'+x.rows.length+' field'+(x.rows.length===1?'':'s')+', '+fmt(x.acres)+' ac'+(x.rows.length?', '+F.durTxt(x.end-x.start)+' of '+fmt(x.limit/60)+' h':'')+'</span></header>';
+    if(!x.rows.length)h+=empty('Nothing assigned.');
+    else h+='<div class="travel base">Leaves '+esc(baseName(s))+' at '+F.minToHM(x.start)+'</div>';
+    x.rows.forEach(function(row,i){
+      var f=row.f,fa=farmerOf(f),pos=fpos(f),late=row.fin-x.start>x.limit;
+      h+='<div class="travel">'+(row.leg.unk?'Location missing, travel not counted. ':fmt(row.leg.km)+' km from '+(i?'previous field':esc(baseName(s)))+', ')+F.durTxt(row.leg.min)+' incl. setup</div>'+
+        '<div class="stop-row"><div class="stop-n" style="background:'+x.color+'">'+(i+1)+'</div><div style="flex:1;min-width:0"><div class="stop-time">'+F.minToHM(row.arrive)+' to '+F.minToHM(row.fin)+(late?' <span class="chip stop">past shift</span>':'')+'</div>'+
+        '<div><b>'+esc(fLabel(f))+'</b></div><div class="muted" style="font-size:13px">'+esc([fa.village,fmt(f.acres)+' ac',f.crop,'work '+F.durTxt(row.work)].filter(Boolean).join(' · '))+'</div>'+
+        '<div style="font-size:13px;margin-top:2px">'+[tel(fa.phone),nav(pos)].filter(Boolean).join(' · ')+'</div></div>'+
+        '<div class="row-btns stop-ctl">'+(sets.length>1?'<select class="btn sm" aria-label="Move to set" data-chg="rset" data-idx="'+row.idx+'">'+sets.map(function(o){return '<option value="'+o.id+'"'+(o.id===s.id?' selected':'')+'>'+esc(o.name)+'</option>';}).join('')+'</select>':'')+
+        btn('↑','rMove','data-idx="'+row.idx+'" data-n="-1" aria-label="Earlier"'+(i?'':' disabled'),'sm')+btn('↓','rMove','data-idx="'+row.idx+'" data-n="1" aria-label="Later"'+(i<x.rows.length-1?'':' disabled'),'sm')+btn('✕','rRm','data-idx="'+row.idx+'" aria-label="Remove"','sm warn')+'</div></div>';
+    });
+    if(x.rows.length)h+='<div class="travel base">Back to '+esc(baseName(s))+': '+fmt(x.back.km)+' km, '+F.durTxt(x.back.min)+'. Parked by '+F.minToHM(x.end)+(x.over?' <span class="chip stop">past shift</span>':'')+'</div>';
+    h+='</div>';
+  });
+  h+='<p class="muted" style="font-size:12.5px">Each set starts from its equipment base and the drive back at the end of the day is counted in its hours'+(F.mine('bases').length?'':' (no base added yet, so the plant is used: add one under Machines, Bases)')+'. Estimates: work time is acres divided by the set throughput. Travel is straight-line distance times '+ROADF+' at '+SPEED+' km/h, plus '+SETUP+' min to shift and set up at each field.</p></div><div>';
+  h+='<div class="card"><div class="map" id="routeMap"></div></div>';
+  h+='<div class="setbox"><header><b>Ready, not on this route</b><span class="chip '+(c.ready.length?'thin':'')+'">'+c.ready.length+' field'+(c.ready.length===1?'':'s')+', '+fmt(sum(c.ready,function(f){return f.acres;}))+' ac</span><span style="flex:1"></span><select class="btn sm" aria-label="Add to set" data-chg="addset">'+sets.map(function(o){return '<option value="'+o.id+'"'+(o.id===ui.addSet?' selected':'')+'>Add to '+esc(o.name)+'</option>';}).join('')+'</select></header>'+
+    (c.ready.length?c.ready.map(addRow).join(''):empty('Every ready field is on a route.'))+'</div>';
+  if(c.other.length)h+='<details class="setbox"><summary style="padding:10px 14px;cursor:pointer;font-weight:600">Other open fields ('+c.other.length+'): not due yet, or work in progress</summary>'+c.other.map(addRow).join('')+'</details>';
+  return h+'</div></div>';
+  function addRow(f){var rd=readyDate(f),lateDays=rd?F.dayDiff(rd,d):0;
+    return '<div class="stop-row"><div style="flex:1;min-width:0"><b>'+esc(fLabel(f))+'</b><div class="muted" style="font-size:13px">'+esc([farmerOf(f).village,fmt(f.acres)+' ac',rd?(lateDays>0?'ready '+lateDays+' day'+(lateDays>1?'s':'')+' ago':lateDays===0?'ready this day':'ready '+fmtDate(rd)):'no harvest date'].filter(Boolean).join(' · '))+'</div></div>'+btn('Add','rAdd','data-id="'+f.id+'"','sm')+'</div>';}
+};
+AFTER.route=function(){
+  var el=$('#routeMap');if(!el)return;
+  var p=F.plant(),pp=ppos(p),map=F.mkMap(el,pp,12);if(!map)return;
+  var r=routeFor(ui.routeDate,true),pts=[],seenB={};
+  if(pp){L.marker(pp,{icon:F.pinIcon('P','#12233A')}).addTo(map).bindPopup(esc(p.name));pts.push(pp);}
+  candidates(ui.routeDate,r).ready.forEach(function(f){var q=fpos(f);if(q){L.circleMarker(q,{radius:6,color:'#fff',weight:2,fillColor:'#868E96',fillOpacity:1}).addTo(map).bindPopup(esc(fLabel(f))+'<br>Ready, not planned');pts.push(q);}});
+  timeline(r).forEach(function(x){
+    var line=[],b=setBase(x.set);if(b)line.push(b);
+    if(b&&baseOf(x.set)&&!seenB[b.join()]){seenB[b.join()]=1;pts.push(b);L.marker(b,{icon:F.pinIcon('B','#0B7285')}).addTo(map).bindPopup('<b>Equipment base: '+esc(baseName(x.set))+'</b><br>Machines start and end the day here');}
+    x.rows.forEach(function(row,i){var q=fpos(row.f);
+      if(row.f.boundary&&row.f.boundary.length>=3)L.polygon(row.f.boundary,{color:x.color,weight:2,fillOpacity:.3}).addTo(map);
+      if(q){line.push(q);pts.push(q);L.marker(q,{icon:F.pinIcon(i+1,x.color)}).addTo(map).bindPopup('<b>'+esc(x.set.name)+' stop '+(i+1)+'</b><br>'+esc(fLabel(row.f))+'<br>'+F.minToHM(row.arrive)+' to '+F.minToHM(row.fin));}});
+    if(b&&line.length>1)line.push(b);
+    if(line.length>1)L.polyline(line,{color:x.color,weight:3,opacity:.9,dashArray:'6 6'}).addTo(map);
+  });
+  if(pts.length>1)map.fitBounds(pts,{padding:[30,30],animate:false});
+};
+function routeText(d){
+  var r=routeFor(d,true),p=F.plant(),out=['Route plan, '+fmtDate(d,true),p.name,''];
+  timeline(r).forEach(function(x){
+    if(!x.rows.length)return;
+    var op=F.get('operators',x.set.operatorId);
+    out.push('*'+x.set.name+'*'+(op?' ('+op.name+(op.phone?', '+op.phone:'')+')':'')+': '+x.rows.length+' fields, '+fmt(x.acres)+' ac');
+    out.push('Start '+F.minToHM(x.start)+' from '+baseName(x.set));
+    x.rows.forEach(function(row,i){var fa=farmerOf(row.f),q=fpos(row.f);
+      out.push((i+1)+'. '+F.minToHM(row.arrive)+' to '+F.minToHM(row.fin)+'  '+fLabel(row.f)+(fa.village?', '+fa.village:'')+', '+fmt(row.f.acres)+' ac'+(fa.phone?', '+fa.phone:''));
+      if(q)out.push('   https://maps.google.com/?q='+q[0]+','+q[1]);});
+    out.push('Back at '+baseName(x.set)+' by '+F.minToHM(x.end)+' ('+fmt(x.back.km)+' km)');
+    out.push('');
+  });
+  return out.join('\n');
+}
+function jobsFromRoute(d){
+  var r=routeFor(d,true),jobs=F.mine('jobs'),made=0;
+  timeline(r).forEach(function(x){
+    x.rows.forEach(function(row){
+      var ms=(x.set.machineIds||[]).map(function(id){return F.get('machines',id);}).filter(Boolean);
+      var impl=ms.filter(function(m){return OP_OF[m.type]&&m.type!=='Loader';});
+      if(!impl.length)impl=[null];
+      impl.forEach(function(m){
+        var mid=m?m.id:'';
+        if(jobs.some(function(j){return j.date===d&&j.fieldId===row.f.id&&(j.machineId||'')===mid&&j.status!=='Cancelled';}))return;
+        F.put('jobs',{no:F.code('JC'),plantId:F.plantId(),date:d,fieldId:row.f.id,setId:x.set.id,machineId:mid,operatorId:(m&&m.operatorId)||x.set.operatorId||'',
+          operation:m?OP_OF[m.type]:'Other',status:'Planned',plannedStart:F.minToHM(row.arrive).slice(0,5),plannedHours:Math.max(.25,Math.round(row.work/15)/4)});
+        made++;
+      });
+    });
+  });
+  return made;
+}
+
+/* ----- job cards ----- */
+VIEW.jobs=function(){
+  var h=head('Job cards','The actual log: which machine worked which field, for how long, and what it produced.',btn('New job card','edit','data-t="jobs"','pri'));
+  h+='<div class="tools"><input type="date" data-chg="jdate" value="'+esc(ui.jobDate)+'" aria-label="Date">'+(ui.jobDate?btn('All dates','jAll'):'')+'<select data-chg="jstatus"><option value="">All statuses</option>'+['Planned','In progress','Done','Cancelled'].map(function(s){return '<option'+(ui.jobStatus===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>';
+  var js=F.mine('jobs').filter(function(j){return (!ui.jobDate||j.date===ui.jobDate)&&(!ui.jobStatus||j.status===ui.jobStatus);}).sort(function(a,b){return a.date!==b.date?(a.date<b.date?1:-1):((a.plannedStart||'')<(b.plannedStart||'')?-1:1);});
+  if(!js.length)return h+'<div class="card">'+empty('No job cards here. Create them from a route, or add one by hand.')+'</div>';
+  var done=js.filter(function(j){return j.status==='Done';});
+  h+='<div class="grid">'+kpi('Cards',js.length,done.length+' done')+kpi('Machine hours',fmt(sum(done,jobHrs)))+kpi('Acres done',fmt(sum(done.filter(function(j){return j.operation==='Baling';}),function(j){return j.acresDone;})),'baling cards only')+kpi('Bales made',fmt(sum(done,function(j){return j.bales;}),0))+'</div>';
+  var last='';
+  h+='<div class="card tight"><ul class="list">'+js.map(function(j){
+    var f=F.get('fields',j.fieldId),sep=j.date!==last?'<li style="background:var(--alt);padding:6px 14px;font-size:12px;font-weight:700;color:var(--soft)">'+fmtDate(j.date,true)+'</li>':'';last=j.date;
+    var act=j.status==='Planned'?btn('Start','jStart','data-id="'+j.id+'"','sm go'):j.status==='In progress'?btn('Complete','jDone','data-id="'+j.id+'"','sm pri'):'';
+    var det=j.status==='Done'?[fmt(jobHrs(j),2)+' h',has(j.acresDone)?fmt(j.acresDone)+' ac':'',num(j.bales)?fmt(j.bales,0)+' bales':'',(j.startTime&&j.endTime)?j.startTime+' to '+j.endTime:'']:
+      [j.plannedStart?'planned '+j.plannedStart:'',has(j.plannedHours)?fmt(j.plannedHours)+' h est.':'',j.startTime?'started '+j.startTime:''];
+    return sep+'<li><div class="main click" data-act="edit" data-t="jobs" data-id="'+j.id+'"><div class="t">'+esc(j.operation)+' · '+esc(fLabel(f))+'</div><div class="m"><span class="mono">'+esc(j.no||'')+'</span> · '+esc([mName(j.machineId)||nm('sets',j.setId)||'no machine',nm('operators',j.operatorId)].filter(Boolean).join(' · '))+'</div><div class="m">'+esc(det.filter(Boolean).join(' · '))+'</div></div><div class="side">'+chip(j.status)+act+'</div></li>';}).join('')+'</ul></div>';
+  return h;
+};
+function jobDone(id){
+  var j=F.get('jobs',id);if(!j)return;
+  var f=F.get('fields',j.fieldId)||{},rec=Object.assign({},j,{endTime:j.endTime||F.nowHM(),acresDone:has(j.acresDone)?j.acresDone:f.acres});
+  var fl=ENT.jobs.fields.filter(function(x){return ['startTime','endTime','hmStart','hmEnd','hours','acresDone','remarks'].indexOf(x.k)>=0||((x.k==='bales'||x.k==='baleSize')&&j.operation==='Baling');});
+  F.openForm({title:'Complete '+(j.no||'job card'),fields:fl,rec:rec,saveLabel:'Mark done',
+    validate:function(v){if(j.operation==='Baling'&&v.bales==='')return 'Enter the bale count';if(has(v.hmEnd)&&has(v.hmStart)&&num(v.hmEnd)<num(v.hmStart))return 'Hour meter end is below start';},
+    onSave:function(v){var r=Object.assign({},j,v,{status:'Done'});jobBefore(r);F.put('jobs',r);render();F.toast('Job card closed');}});
+}
+
+/* ----- maintenance ----- */
+VIEW.maint=function(){
+  var sub=ui.sub.maint,h=head('Maintenance','Spares, consumables, services and breakdowns for every machine.',btn('Log net wrap roll','mWrap')+btn('Add entry','edit','data-t="maint"','pri'))+seg('maint',[['log','Log'],['wear','Wear parts'],['wrap','Net wrap']]);
+  var ms=myMaint().sort(by('date',true));
+  if(sub==='log'){
+    if(!ms.length)return h+'<div class="card">'+empty('Nothing logged yet.')+'</div>';
+    var d30=F.addDays(today(),-30),rec=ms.filter(function(x){return x.date>=d30;});
+    h+='<div class="grid">'+kpi('Spend, 30 days',inr(sum(rec,function(x){return x.cost;})))+kpi('Downtime, 30 days',fmt(sum(rec,function(x){return x.downtimeHrs;}))+' h')+kpi('Breakdowns, 30 days',rec.filter(function(x){return x.kind==='Breakdown repair';}).length)+'</div>';
+    return h+'<div class="card tight"><ul class="list">'+ms.map(function(x){return '<li class="click" data-act="edit" data-t="maint" data-id="'+x.id+'"><div class="main"><div class="t">'+esc(x.item)+(num(x.qty)?' × '+fmt(x.qty)+' '+esc(x.unit||''):'')+'</div><div class="m">'+esc(mName(x.machineId))+' · '+fmtDate(x.date)+(has(x.hourMeter)?' · meter '+fmt(x.hourMeter):'')+(num(x.downtimeHrs)?' · down '+fmt(x.downtimeHrs)+' h':'')+'</div>'+(x.notes?'<div class="m">'+esc(x.notes)+'</div>':'')+'</div><div class="side">'+chip(x.kind)+'<b>'+(num(x.cost)?inr(x.cost):'')+'</b></div></li>';}).join('')+'</ul></div>';
+  }
+  if(sub==='wear'){
+    var g={};
+    ms.forEach(function(x){var k=x.machineId+'|'+(x.item||'').toLowerCase();var o=g[k]=g[k]||{m:x.machineId,item:x.item,n:0,qty:0,cost:0,last:''};o.n++;o.qty+=num(x.qty);o.cost+=num(x.cost);if(x.date>o.last)o.last=x.date;});
+    var rows=Object.keys(g).map(function(k){return g[k];}).sort(function(a,b){return mName(a.m)<mName(b.m)?-1:mName(a.m)>mName(b.m)?1:(a.item<b.item?-1:1);});
+    if(!rows.length)return h+'<div class="card">'+empty('Log blades, tine springs, belts and other parts to see how long each one lasts.')+'</div>';
+    return h+'<p class="sub">Hours since last change come from closed job cards, so part life shows up without a separate register.</p><div class="card tight"><div class="tbl-wrap"><table><thead><tr><th>Machine</th><th>Item</th><th>Last changed</th><th class="n">Hours since</th><th class="n">Times</th><th class="n">Qty</th><th class="n">Cost</th></tr></thead><tbody>'+rows.map(function(o){
+      return '<tr><td><b>'+esc(mName(o.m))+'</b></td><td>'+esc(o.item)+'</td><td>'+fmtDate(o.last)+'</td><td class="n">'+fmt(machineHours(o.m,o.last))+'</td><td class="n">'+o.n+'</td><td class="n">'+fmt(o.qty)+'</td><td class="n">'+inr(o.cost)+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  }
+  var balers=myMachines().filter(function(m){return m.type==='Baler';});
+  if(!balers.length)return h+'<div class="card">'+empty('No balers in the fleet.')+'</div>';
+  h+='<div class="card tight"><div class="tbl-wrap"><table><thead><tr><th>Baler</th><th class="n">Rolls used</th><th class="n">Bales made</th><th class="n">Bales / roll</th><th class="n">Wrap cost</th><th class="n">Cost / bale</th><th>Last roll</th></tr></thead><tbody>'+balers.map(function(b){
+    var rolls=ms.filter(function(x){return x.machineId===b.id&&/net\s*wrap/i.test(x.item||'');}),q=sum(rolls,function(x){return x.qty||1;}),cost=sum(rolls,function(x){return x.cost;});
+    var bales=sum(F.all('jobs').filter(function(j){return j.machineId===b.id&&j.status==='Done';}),function(j){return j.bales;});
+    return '<tr><td><b>'+esc(b.code)+'</b></td><td class="n">'+fmt(q)+'</td><td class="n">'+fmt(bales,0)+'</td><td class="n">'+(q?fmt(bales/q,0):'')+'</td><td class="n">'+inr(cost)+'</td><td class="n">'+(bales&&cost?inr(cost/bales):'')+'</td><td>'+(rolls.length?fmtDate(rolls[0].date):'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  return h+'<p class="muted" style="font-size:12.5px">Bales per roll is a running average: all bales on closed job cards divided by rolls logged. A sharp drop usually means wrap layers were turned up or a roll was wasted.</p>';
+};
+
+/* ----- bales ----- */
+VIEW.bales=function(){
+  var sub=ui.sub.bales,p=F.plant(),m=M(),h=head('Bales','Count made, collected and still lying in fields, and the billing that follows.')+seg('bales',[['count','Count by field'],['plant','Plant billing'],['farmer','Farmer payments']]);
+  var fields=F.mine('fields');
+  if(sub==='count'){
+    var rows=fields.filter(function(f){return (m.made[f.id]||0)>0;}).sort(function(a,b){return ((m.made[b.id]||0)-(m.coll[b.id]||0))-((m.made[a.id]||0)-(m.coll[a.id]||0));});
+    var made=sum(rows,function(f){return m.made[f.id];}),coll=sum(rows,function(f){return m.coll[f.id]||0;});
+    h+='<div class="grid">'+kpi('Bales made',fmt(made,0))+kpi('Collected',fmt(coll,0))+kpi('In fields',fmt(made-coll,0),'about '+fmt((made-coll)*num(p.baleKg)/1000)+' t')+kpi('In dump yards',fmt(sum(F.mine('yards'),function(y){return yardStock(y.id).bal;}),0))+kpi('Bales per acre',fmt(sum(rows,function(f){return f.acres;})?made/sum(rows,function(f){return f.acres;}):0))+'</div>';
+    if(!rows.length)return h+'<div class="card">'+empty('Bale counts come from closed baling job cards.')+'</div>';
+    return h+'<div class="card tight"><div class="tbl-wrap"><table><thead><tr><th>Field</th><th class="n">Acres</th><th>Baled on</th><th class="n">Made</th><th class="n">Collected</th><th class="n">In field</th><th>Lying</th></tr></thead><tbody>'+rows.map(function(f){
+      var bal=(m.made[f.id]||0)-(m.coll[f.id]||0),days=m.lastBale[f.id]?F.dayDiff(m.lastBale[f.id],today()):0;
+      return '<tr><td><b>'+esc(fLabel(f))+'</b><br><span class="muted">'+esc(farmerOf(f).village||'')+'</span></td><td class="n">'+fmt(f.acres)+'</td><td>'+fmtDate(m.lastBale[f.id])+'</td><td class="n">'+fmt(m.made[f.id],0)+'</td><td class="n">'+fmt(m.coll[f.id]||0,0)+'</td><td class="n"><b>'+fmt(bal,0)+'</b></td><td>'+(bal>0?'<span class="chip '+(days>=3?'stop':'thin')+'">'+days+' day'+(days===1?'':'s')+'</span>':bal<0?'<span class="chip stop">over-collected</span>':'<span class="chip go">cleared</span>')+'</td></tr>';}).join('')+
+      '</tbody><tfoot><tr><td>Total</td><td class="n">'+fmt(sum(rows,function(f){return f.acres;}))+'</td><td></td><td class="n">'+fmt(made,0)+'</td><td class="n">'+fmt(coll,0)+'</td><td class="n">'+fmt(made-coll,0)+'</td><td></td></tr></tfoot></table></div></div>';
+  }
+  if(sub==='plant'){
+    var billed=billedTripIds(),un=F.mine('trips').filter(function(t){return t.status==='Delivered'&&toPlant(t)&&!billed[t.id];}).sort(by('date')),bills=F.mine('bills').sort(by('date',true));
+    h+='<p class="sub">Delivered trips are billed to '+esc(p.name)+' at '+inr(p.saleRate)+' a tonne. Weighbridge net weight is used when a slip is logged, otherwise bales times '+fmt(p.baleKg,0)+' kg.</p>';
+    h+='<div class="card tight"><div style="padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">Delivered, not billed</h2>'+btn('Create bill','bCreate',un.length?'':'disabled','pri sm')+'</div>'+(un.length?'<div class="tbl-wrap"><table><thead><tr><th></th><th>Trip</th><th>Date</th><th>Vehicle</th><th class="n">Bales</th><th class="n">Tonnes</th><th class="n">Value</th></tr></thead><tbody>'+un.map(function(t){var w=tripTonnes(t);
+      return '<tr><td><input type="checkbox" data-chg="bsel" data-id="'+t.id+'"'+(ui.billSel[t.id]===false?'':' checked')+' aria-label="Include"></td><td class="mono">'+esc(t.no)+'</td><td>'+fmtDate(t.date)+'</td><td>'+esc(t.vehicleNo)+'</td><td class="n">'+fmt(gotBales(t),0)+'</td><td class="n">'+fmt(w.t,2)+(w.weighed?'':' <span class="chip thin">est.</span>')+'</td><td class="n">'+inr(w.t*num(p.saleRate))+'</td></tr>';}).join('')+'</tbody></table></div>':empty('No delivered trips waiting for a bill.'))+'</div>';
+    h+='<div class="card tight"><div style="padding:14px 14px 4px"><h2>Bills</h2></div>'+(bills.length?'<ul class="list">'+bills.map(function(b){return '<li class="click" data-act="edit" data-t="bills" data-id="'+b.id+'"><div class="main"><div class="t"><span class="mono">'+esc(b.no)+'</span>'+(b.invoiceNo?' · invoice '+esc(b.invoiceNo):'')+'</div><div class="m">'+fmtDate(b.date)+' · '+(b.tripIds||[]).length+' trips · '+fmt(b.bales,0)+' bales · '+fmt(b.tonnes,2)+' t at '+inr(b.rate)+'</div></div><div class="side">'+chip(b.status)+'<b>'+inr(b.amount)+'</b></div></li>';}).join('')+'</ul>':empty('No bills yet.'))+'</div>';
+    return h;
+  }
+  var pays=F.mine('payments'),fs=farmerDues();
+  h+='<div class="head"><p class="sub grow">Farmers are paid per bale made in their fields: '+inr(farmerRate(p,false))+' for a large bale (350-400 kg) and '+inr(farmerRate(p,true))+' for a small bale (180-220 kg). Bale size comes from the baler or the job card; rates are set under Plants.</p><div class="row-btns">'+btn('Payout sheet (CSV)','payCsv',fs.length?'':'disabled','sm')+btn('Record payment','edit','data-t="payments"','pri sm')+'</div></div>';
+  if(!fs.length)return h+'<div class="card">'+empty('Nothing payable yet.')+'</div>';
+  var noBank=fs.filter(function(x){return !x.fa.accNo&&x.due-x.paid>0;}).length;
+  if(noBank)h+='<div class="note">'+noBank+' farmer'+(noBank===1?' has':'s have')+' a balance but no bank account on file. Tap the farmer to add it.</div>';
+  h+='<div class="card tight"><div class="tbl-wrap"><table><thead><tr><th>Farmer</th><th>Bank account</th><th class="n">Large</th><th class="n">Small</th><th class="n">Payable</th><th class="n">Paid</th><th class="n">Balance</th><th></th></tr></thead><tbody>'+fs.map(function(x){
+    var acc=x.fa.accNo?'<span class="mono">'+esc(maskAcc(x.fa.accNo))+'</span><br><span class="muted">'+esc(x.fa.ifsc||'IFSC missing')+'</span>':'<span class="chip stop">Missing</span>';
+    return '<tr><td class="click" data-act="edit" data-t="farmers" data-id="'+x.fa.id+'"><b>'+esc(x.fa.name)+'</b><br><span class="muted">'+esc(x.fa.village||'')+'</span></td><td>'+acc+'</td><td class="n">'+fmt(x.bales-x.small,0)+'</td><td class="n">'+fmt(x.small,0)+'</td><td class="n">'+inr(x.due)+'</td><td class="n">'+inr(x.paid)+'</td><td class="n"><b>'+inr(x.due-x.paid)+'</b></td><td>'+btn('Pay','edit','data-t="payments" data-farmer="'+x.fa.id+'" data-amount="'+Math.max(0,Math.round(x.due-x.paid))+'"','sm')+'</td></tr>';}).join('')+
+    '</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt(sum(fs,function(x){return x.bales-x.small;}),0)+'</td><td class="n">'+fmt(sum(fs,function(x){return x.small;}),0)+'</td><td class="n">'+inr(sum(fs,function(x){return x.due;}))+'</td><td class="n">'+inr(sum(fs,function(x){return x.paid;}))+'</td><td class="n">'+inr(sum(fs,function(x){return x.due-x.paid;}))+'</td><td></td></tr></tfoot></table></div></div>';
+  if(pays.length)h+='<div class="card tight"><div style="padding:14px 14px 4px"><h2>Payments made</h2></div><ul class="list">'+pays.sort(by('date',true)).map(function(x){return '<li class="click" data-act="edit" data-t="payments" data-id="'+x.id+'"><div class="main"><div class="t">'+esc(nm('farmers',x.farmerId))+'</div><div class="m">'+fmtDate(x.date)+' '+esc([x.mode,x.ref].filter(Boolean).join(', '))+'</div></div><div class="side"><b>'+inr(x.amount)+'</b></div></li>';}).join('')+'</ul></div>';
+  return h;
+};
+function maskAcc(a){a=String(a);return a.length>4?'xxxx'+a.slice(-4):a;}
+function farmerDues(){
+  var m=M(),fields=F.mine('fields'),pays=F.mine('payments');
+  return F.mine('farmers').sort(by('name')).map(function(fa){
+    var mine=fields.filter(function(f){return f.farmerId===fa.id;});
+    return {fa:fa,bales:sum(mine,function(f){return m.made[f.id]||0;}),small:sum(mine,function(f){return m.small[f.id]||0;}),due:sum(mine,function(f){return m.pay[f.id]||0;}),paid:sum(pays.filter(function(x){return x.farmerId===fa.id;}),function(x){return x.amount;})};
+  }).filter(function(x){return x.bales||x.paid;});
+}
+
+/* ----- transport ----- */
+VIEW.transport=function(){
+  var p=F.plant(),sub=ui.sub.transport,yards=F.mine('yards').sort(by('name')),billed=billedTripIds();
+  var h=head('Transport','First mile lifts bales from farms to a temporary dump yard. Second mile moves them from the yard to '+esc(p.name)+' when the plant sends vehicles. A load can also go straight from farm to plant.',
+    sub==='yards'?btn('Add dump yard','edit','data-t="yards"','pri'):btn('New trip','edit','data-t="trips"','pri'))+seg('transport',[['trips','Trips'],['yards','Dump yards ('+yards.length+')']]);
+  if(sub==='yards'){
+    if(!yards.length)return h+'<div class="card">'+empty('No dump yard yet. Add the place where bales are stacked until the plant sends a vehicle.')+'</div>';
+    return h+'<div class="card tight"><ul class="list">'+yards.map(function(y){var s=yardStock(y.id),full=num(y.capacity)&&s.bal>=num(y.capacity);
+      return '<li class="click" data-act="edit" data-t="yards" data-id="'+y.id+'"><div class="main"><div class="t">'+esc(y.name)+'</div><div class="m">'+esc([y.location,y.caretaker].filter(Boolean).join(', '))+' '+tel(y.phone)+'</div><div class="m">Received '+fmt(s.inn,0)+', sent to plant '+fmt(s.out,0)+(s.onway?', '+fmt(s.onway,0)+' on the way in':'')+'</div></div><div class="side"><span class="chip '+(full?'stop':s.bal>0?'thin':'')+'">'+fmt(s.bal,0)+' bales in stock'+(num(y.capacity)?' of '+fmt(y.capacity,0):'')+'</span>'+nav(ppos(y))+'</div></li>';}).join('')+'</ul></div>';
+  }
+  var all=F.mine('trips').sort(function(a,b){return a.date!==b.date?(a.date<b.date?1:-1):0;});
+  if(!all.length)return h+'<div class="card">'+empty(yards.length?'No trips yet. Start with a first mile trip from a baled field to the dump yard.':'No trips yet. Add a dump yard first, then log first mile trips into it.')+'</div>';
+  var done=all.filter(function(t){return t.status==='Delivered';}),toP=done.filter(toPlant),first=done.filter(function(t){return !toPlant(t);});
+  var tons=sum(toP,function(t){return tripTonnes(t).t;}),fr1=sum(first,function(t){return t.freight;}),fr2=sum(toP,function(t){return t.freight;});
+  var short=sum(done,function(t){return has(t.receivedBales)?tripBales(t)-num(t.receivedBales):0;});
+  h+='<div class="grid">'+kpi('First mile',fmt(sum(first,gotBales),0),'bales moved to yards')+kpi('In dump yards',fmt(sum(yards,function(y){return yardStock(y.id).bal;}),0),'bales in stock')+kpi('At the plant',fmt(tons)+' t',fmt(sum(toP,gotBales),0)+' bales')+kpi('On the road',all.length-done.length,'trips not yet unloaded')+kpi('Freight',inr(fr1+fr2),'first mile '+inr(fr1)+', to plant '+inr(fr2))+kpi('Bales short',fmt(short,0),'loaded minus received')+'</div>';
+  h+='<div class="tools"><select data-chg="legf"><option value="">All movements</option>'+LEGS.map(function(l){return '<option'+(ui.legF===l?' selected':'')+'>'+l+'</option>';}).join('')+'</select></div>';
+  var ts=all.filter(function(t){return !ui.legF||legOf(t)===ui.legF;});
+  if(!ts.length)return h+'<div class="card">'+empty('No '+ui.legF.toLowerCase()+' trips.')+'</div>';
+  return h+'<div class="card tight"><ul class="list">'+ts.map(function(t){
+    var w=tripTonnes(t),from=(t.pickups||[]).map(function(x){return fLabel(F.get('fields',x.fieldId))+' ('+x.bales+')';}).join(', ');
+    var act=t.status==='Loading'?btn('Dispatch','tGo','data-id="'+t.id+'"','sm go'):t.status==='In transit'?btn(toPlant(t)?'Receive at plant':'Receive at yard','tRecv','data-id="'+t.id+'"','sm pri'):'';
+    return '<li><div class="main click" data-act="edit" data-t="trips" data-id="'+t.id+'"><div class="t">'+esc(t.vehicleNo)+', '+fmt(tripBales(t),0)+' bales</div><div class="m"><b>'+esc(tripRoute(t))+'</b></div><div class="m"><span class="mono">'+esc(t.no)+'</span> '+fmtDate(t.date)+' '+esc([t.vehicleType,t.driver,t.driverPhone].filter(Boolean).join(', '))+'</div>'+(from?'<div class="m">Fields: '+esc(from)+'</div>':'')+
+      (t.status==='Delivered'?'<div class="m">Received '+fmt(gotBales(t),0)+' bales'+(toPlant(t)?', '+fmt(w.t,2)+' t'+(w.weighed?' net (slip '+esc(t.slipNo||'not noted')+')':' estimated, no weighbridge slip'):'')+(num(t.freight)?', freight '+inr(t.freight):'')+'</div>':'')+'</div>'+
+      '<div class="side">'+chip(legOf(t))+chip(tripStatus(t))+(billed[t.id]?'<span class="chip go">Billed</span>':'')+act+'</div></li>';}).join('')+'</ul></div>';
+};
+
+/* ----- plants ----- */
+VIEW.plants=function(){
+  var ps=F.all('plants'),h=head('CBG plants','Plants where Buyofuel holds a feedstock order. Everything else in the app is filtered to the plant picked at the top.',btn('Add plant','edit','data-t="plants"','pri'));
+  if(!ps.length)return h+'<div class="card">'+empty('No plants yet.')+'</div>';
+  return h+'<div class="card tight"><ul class="list">'+ps.map(function(p){var n=F.all('fields').filter(function(f){return f.plantId===p.id;});
+    return '<li class="click" data-act="edit" data-t="plants" data-id="'+p.id+'"><div class="main"><div class="t">'+esc(p.name)+'</div><div class="m">'+esc([p.location,p.feedstock,p.orderRef&&('order '+p.orderRef)].filter(Boolean).join(' · '))+'</div><div class="m">'+fmt(p.orderQty,0)+' t at '+inr(p.saleRate)+' a tonne'+(p.orderStart?', '+fmtDate(p.orderStart)+' to '+fmtDate(p.orderEnd):'')+'</div></div><div class="side"><span class="chip">'+n.length+' fields, '+fmt(sum(n,function(f){return f.acres;}))+' ac</span>'+(p.id===F.plantId()?'<span class="chip info">Selected</span>':'')+'</div></li>';}).join('')+'</ul></div>';
+};
+
+/* ----- data ----- */
+var LABEL={plants:'Plants',farmers:'Farmers',fields:'Fields',machines:'Machines',operators:'Operators',sets:'Machine sets',diesel:'Diesel',routes:'Routes',jobs:'Job cards',maint:'Maintenance',trips:'Trips',bills:'Bills',payments:'Farmer payments',yards:'Dump yards',bases:'Equipment bases'};
+VIEW.data=function(){
+  var h=head('Data','This pilot keeps everything in this browser, on this device. Nothing is sent to a server.');
+  h+='<div class="note info"><b>Working as a team:</b> each person exports a backup and sends the file to the coordinator (WhatsApp or email works). The coordinator taps Import and merge: the newest version of each record wins, so nobody overwrites anybody. Export a backup at the end of every field day.</div>';
+  h+='<div class="card"><h2>Backup and merge</h2><div class="row-btns">'+btn('Export backup','dExport','','pri')+'<label class="btn">Import and merge<input type="file" accept=".json,application/json" data-chg="dImport" hidden></label></div></div>';
+  h+='<div class="card"><h2>Spreadsheet exports (CSV)</h2><div class="row-btns">'+F.TABLES.filter(function(t){return t!=='routes';}).map(function(t){return btn(LABEL[t]+' ('+F.all(t).length+')','dCsv','data-t="'+t+'"','sm');}).join('')+'</div></div>';
+  h+='<div class="card"><h2>Sample data</h2><p class="sub">Loads a made-up plant with farmers, fields, machines and a few days of history so you can try every screen. All names and numbers are fictional.</p><div class="row-btns">'+btn('Load sample data','sample')+(window.VJW?btn('Load Vijayawada machines and operators','seed'):'')+btn('Erase everything on this device','dWipe','','warn')+'</div></div>'+previewNote();
+  return h;
+};
+function exportCsv(t){
+  var recs=F.all(t),keys=[];
+  recs.forEach(function(r){Object.keys(r).forEach(function(k){if(k[0]!=='_'&&keys.indexOf(k)<0)keys.push(k);});});
+  var REF={plantId:'plants',farmerId:'farmers',fieldId:'fields',machineId:'machines',tractorId:'machines',operatorId:'operators',setId:'sets',yardId:'yards',baseId:'bases'};
+  var cols=[];keys.forEach(function(k){cols.push(k);if(REF[k])cols.push(k.replace(/Id$/,'')+'Name');});
+  var rows=[cols].concat(recs.map(function(r){var o=[];keys.forEach(function(k){var v=r[k];o.push(v&&typeof v==='object'?JSON.stringify(v):v);
+    if(REF[k]){var x=F.get(REF[k],v);o.push(!x?'':REF[k]==='fields'?fLabel(x):REF[k]==='machines'?x.code:x.name);}});return o;}));
+  F.download('feedstock-'+t+'-'+today()+'.csv','﻿'+F.csv(rows),'text/csv');
+}
+
+/* ---------- actions ---------- */
+var ACT={
+  go:function(d){location.hash=d.tab;},
+  edit:function(d){if(d.id){view(d.t,d.id);return;}var def={};if(d.farmer)def.farmerId=d.farmer;if(d.amount)def.amount=num(d.amount);edit(d.t,null,def);},
+  newField:function(d){if(!F.plant()){F.toast('Add a CBG plant first');return;}editField(null,d.farmer?{farmerId:d.farmer}:null);},
+  editField:function(d){viewField(d.id);},
+  goRoute:function(d){ui.routeDate=d.d;if(ui.tab==='route')render();else location.hash='route';},
+  goSets:function(){ui.sub.machines='sets';location.hash='machines';},
+  rDay:function(d){ui.routeDate=F.addDays(ui.routeDate,+d.n);render();},
+  rAuto:function(){
+    var r=routeFor(ui.routeDate,true);
+    function go(){var left=autoPlan(ui.routeDate);render();
+      F.toast(left?left+' ready fields did not fit in the shift. Add a set or push them a day.':'All ready fields planned');}
+    if(r.stops.length)F.confirmBox('Replace the current plan for this day?',go,'Replace');else go();
+  },
+  rAdd:function(d){var r=routeFor(ui.routeDate,true);r.stops.push({setId:ui.addSet,fieldId:d.id});F.put('routes',r);render();},
+  rRm:function(d){var r=routeFor(ui.routeDate,true);r.stops.splice(+d.idx,1);F.put('routes',r);render();},
+  rMove:function(d){
+    var r=routeFor(ui.routeDate,true),i=+d.idx,st=r.stops[i],step=+d.n,j=i+step;
+    while(j>=0&&j<r.stops.length&&r.stops[j].setId!==st.setId)j+=step;
+    if(j<0||j>=r.stops.length)return;
+    r.stops[i]=r.stops[j];r.stops[j]=st;F.put('routes',r);render();
+  },
+  rClear:function(){F.confirmBox('Clear the plan for this day? Job cards already created stay.',function(){var r=routeFor(ui.routeDate,true);r.stops=[];F.put('routes',r);render();},'Clear');},
+  rJobs:function(){var n=jobsFromRoute(ui.routeDate);F.toast(n?n+' job cards created':'Job cards already exist for this plan');if(n){ui.jobDate=ui.routeDate;ui.jobStatus='';location.hash='jobs';}},
+  rShare:function(){F.shareText('Route plan',routeText(ui.routeDate));},
+  jAll:function(){ui.jobDate='';render();},
+  jStart:function(d){var j=F.get('jobs',d.id);if(!j)return;var m=F.get('machines',j.machineId);j.status='In progress';j.startTime=F.nowHM();if(!has(j.hmStart)&&m&&has(m.hourMeter))j.hmStart=m.hourMeter;F.put('jobs',j);render();F.toast('Started at '+j.startTime);},
+  jDone:function(d){jobDone(d.id);},
+  mWrap:function(){var b=myMachines().filter(function(m){return m.type==='Baler';});edit('maint',null,{item:'Net wrap roll',unit:'rolls',qty:1,kind:'Consumable',machineId:b.length===1?b[0].id:''});},
+  tGo:function(d){var t=F.get('trips',d.id);if(!t)return;t.status='In transit';if(!t.dispatchTime)t.dispatchTime=F.nowHM();F.put('trips',t);render();F.toast('Dispatched');},
+  tRecv:function(d){var t=F.get('trips',d.id);if(!t)return;
+    var plantBound=toPlant(t),keys=plantBound?['arrivalTime','receivedBales','grossKg','tareKg','slipNo','freight','notes']:['arrivalTime','receivedBales','freight','notes'];
+    var fl=ENT.trips.fields.filter(function(x){return keys.indexOf(x.k)>=0;});
+    F.openForm({title:'Receive '+t.no+(plantBound?' at plant':' at '+(nm('yards',t.yardId)||'yard')),fields:fl,rec:Object.assign({},t,{arrivalTime:t.arrivalTime||F.nowHM(),receivedBales:has(t.receivedBales)?t.receivedBales:tripBales(t)}),saveLabel:plantBound?'Mark delivered':'Mark unloaded',
+      validate:function(v){if(num(v.receivedBales)>tripBales(t))return 'Bales received cannot be more than the '+fmt(tripBales(t),0)+' loaded';
+        if(has(v.grossKg)&&has(v.tareKg)&&num(v.tareKg)>=num(v.grossKg))return 'Tare must be below gross weight';},
+      onSave:function(v){F.put('trips',Object.assign({},t,v,{status:'Delivered'}));render();F.toast(plantBound?'Delivered':'Unloaded at the yard');}});},
+  payCsv:function(){var rows=[['Farmer','Village','Phone','Account holder','Account number','IFSC','Bank','Branch','UPI','Bales','Payable','Paid','Balance to transfer']].concat(farmerDues().map(function(x){var a=x.fa;return [a.name,a.village,a.phone,a.accName||a.name,a.accNo,a.ifsc,a.bank,a.branch,a.upi,x.bales,Math.round(x.due),Math.round(x.paid),Math.round(x.due-x.paid)];}));
+    F.download('farmer-payout-sheet-'+today()+'.csv','\uFEFF'+F.csv(rows),'text/csv');},
+  bCreate:function(){
+    var p=F.plant(),billed=billedTripIds(),ts=F.mine('trips').filter(function(t){return t.status==='Delivered'&&toPlant(t)&&!billed[t.id]&&ui.billSel[t.id]!==false;});
+    if(!ts.length){F.toast('Tick at least one trip');return;}
+    var tonnes=F.r2(sum(ts,function(t){return tripTonnes(t).t;}));
+    var b=F.put('bills',{no:F.code('BL'),plantId:p.id,date:today(),status:'Draft',tripIds:ts.map(function(t){return t.id;}),bales:sum(ts,function(t){return gotBales(t);}),tonnes:tonnes,rate:num(p.saleRate),amount:Math.round(tonnes*num(p.saleRate))});
+    ui.billSel={};render();edit('bills',b.id);
+  },
+  sample:function(){
+    function go(){var s=window.SAMPLE();F.mergeIn(s);F.setPlant(s.plants[0].id);ui.routeDate=F.addDays(today(),1);location.hash='dash';render();F.toast('Sample data loaded');}
+    if(F.all('plants').length)F.confirmBox('Add the sample plant alongside your existing data?',go,'Add');else go();
+  },
+  seed:function(){var s=window.VJW&&window.VJW();if(!s)return;var n=F.mergeIn(s);F.setPlant(s.plants[0].id);location.hash='machines';render();F.toast(n?'Vijayawada machines and operators loaded':'Vijayawada data was already loaded');},
+  dExport:function(){F.download('feedstock-backup-'+today()+'.json',JSON.stringify(F.raw()),'application/json');},
+  dCsv:function(d){exportCsv(d.t);},
+  dWipe:function(){F.confirmBox('Erase all feedstock data on this device? Export a backup first if you need it.',function(){F.replaceAll(null);render();F.toast('Erased');},'Erase everything');}
+};
+var CHG={
+  fstatus:function(d,el){ui.fStatus=el.value;$('#lst').innerHTML=fieldList();},
+  hdate:function(d,el){var f=F.get('fields',d.id);if(f){f.harvestDate=el.value;F.put('fields',f);render();}},
+  rdate:function(d,el){if(el.value){ui.routeDate=el.value;render();}},
+  rset:function(d,el){var r=routeFor(ui.routeDate,true),st=r.stops.splice(+d.idx,1)[0];st.setId=el.value;r.stops.push(st);F.put('routes',r);render();},
+  addset:function(d,el){ui.addSet=el.value;},
+  jdate:function(d,el){ui.jobDate=el.value;render();},
+  jstatus:function(d,el){ui.jobStatus=el.value;render();},
+  legf:function(d,el){ui.legF=el.value;render();},
+  bsel:function(d,el){ui.billSel[d.id]=el.checked;},
+  dImport:function(d,el){
+    var file=el.files[0];if(!file)return;
+    var rd=new FileReader();
+    rd.onload=function(){try{var data=JSON.parse(rd.result);if(!data||!Array.isArray(data.fields))throw 0;var n=F.mergeIn(data);render();F.toast(n+' records added or updated');}catch(e){F.toast('That file is not a feedstock backup');}};
+    rd.readAsText(file);
+  }
+};
+
+/* ---------- shell ---------- */
+function render(){
+  memo=null;F.killMaps();
+  var ps=F.all('plants'),sel=$('#plantSel');
+  sel.innerHTML=ps.length?ps.map(function(p){return '<option value="'+p.id+'"'+(p.id===F.plantId()?' selected':'')+'>'+esc(p.name)+'</option>';}).join(''):'<option>No plant yet</option>';
+  $('#tabs').innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[t[0]]+'"/></svg>'+t[1]+'</a>';}).join('');
+  var on=$('#tabs a.on');if(on&&on.scrollIntoView&&window.innerWidth<960)on.scrollIntoView({block:'nearest',inline:'center'});
+  var need=['dash','plants','data'].indexOf(ui.tab)<0&&!F.plant();
+  $('#view').innerHTML=need?head('Add a CBG plant first','Farms, machines and routes all hang off a plant.',btn('Add CBG plant','edit','data-t="plants"','pri')):VIEW[ui.tab]();
+  if(!need&&AFTER[ui.tab])AFTER[ui.tab]();
+  $$('#view .click[data-act],#view .seg a').forEach(function(e){e.tabIndex=0;e.setAttribute('role','button');});
+}
+function fromHash(){var t=location.hash.slice(1);ui.tab=VIEW[t]?t:'dash';window.scrollTo(0,0);render();}
+function start(){
+  document.addEventListener('click',function(e){
+    var s=e.target.closest('[data-sub]');
+    if(s){ui.sub[ui.tab]=s.dataset.sub;render();return;}
+    var a=e.target.closest('[data-act]'),link=e.target.closest('a[href]');
+    if(link&&link!==a)return;
+    if(a&&!a.disabled&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a.dataset,a);}
+  });
+  document.addEventListener('change',function(e){var c=e.target.closest('[data-chg]');if(c&&CHG[c.dataset.chg])CHG[c.dataset.chg](c.dataset,c);});
+  document.addEventListener('input',function(e){if(e.target.matches('[data-q]')){ui.q=e.target.value;$('#lst').innerHTML=fieldList();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')F.closeModal();
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#view .click[data-act],#view .seg a')){e.preventDefault();e.target.click();}});
+  $('#plantSel').addEventListener('change',function(){F.setPlant(this.value);ui.billSel={};render();});
+  window.addEventListener('hashchange',fromHash);
+  if(window.BOF_AUTOSAMPLE&&window.SAMPLE&&!F.all('plants').length){var s0=window.SAMPLE();F.mergeIn(s0);F.setPlant(s0.plants[0].id);}
+  fromHash();
+}
+window.App={start:start,render:render,_t:{autoPlan:autoPlan,timeline:timeline,routeFor:routeFor,fStatus:fStatus,jobsFromRoute:jobsFromRoute}};
+})();
+
+</script>
+<script>
+/* Fictional sample data so every screen can be tried. Dates are relative to today. */
+window.SAMPLE=function(){
+  var F=FS,t=F.today(),D=function(n){return F.addDays(t,n);},now=Date.now(),P='smp_plant';
+  function R(o){o._u=1;return o;}
+  var base=[30.2458,75.8421];
+  var d={plants:[R({id:P,name:'Sample CBG Plant',location:'Sangrur, Punjab (sample)',lat:base[0],lng:base[1],orderRef:'SMP-PO-001',feedstock:'Paddy straw',
+    orderQty:2500,saleRate:2400,orderStart:D(-20),orderEnd:D(70),baleKg:350,farmerRate:100,farmerRateSmall:75,dryDays:1,contact:'Plant stores (sample)'})],
+    farmers:[],fields:[],machines:[],operators:[],sets:[],diesel:[],routes:[],jobs:[],maint:[],trips:[],bills:[],payments:[],yards:[],bases:[]};
+  // [farmer, village, acres, harvest offset, bearing deg, km from plant, confirmed]
+  var rows=[['Gurpreet S.','Khurana',6.5,-5,20,3.2,1],['Harjit K.','Khurana',4,-5,35,3.9,1],['Baldev R.','Mangwal',9,-4,80,5.1,1],
+    ['Sukhdev M.','Mangwal',5.5,-2,95,5.8,1],['Jasbir T.','Bhindran',7,-2,140,4.4,1],['Manjit D.','Bhindran',3.5,-1,150,5.0,1],
+    ['Paramjit G.','Kalaudi',8,-1,200,6.3,0],['Ranjit B.','Kalaudi',6,0,215,7.1,1],['Amrik L.','Ubhawal',10,0,260,3.6,0],
+    ['Kuldeep N.','Ubhawal',4.5,1,275,4.2,0],['Nirmal C.','Balian',12,2,310,6.8,0],['Darshan P.','Balian',5,3,330,7.5,0],
+    ['Avtar J.','Khurana',7.5,5,10,4.6,0],['Balwinder H.','Mangwal',6,7,70,6.2,0]];
+  rows.forEach(function(r,i){
+    var br=r[4]*Math.PI/180,lat=base[0]+r[5]*Math.cos(br)/110.54,lng=base[1]+r[5]*Math.sin(br)/(111.32*Math.cos(base[0]*Math.PI/180));
+    var side=Math.sqrt(r[2]*4046.86),w=side*1.3,h=side/1.3,dy=h/2/110540,dx=w/2/(111320*Math.cos(lat*Math.PI/180));
+    function p(a,b){return [+(lat+a*dy).toFixed(6),+(lng+b*dx).toFixed(6)];}
+    d.farmers.push(R({id:'smp_fa'+i,plantId:P,name:r[0],phone:'90000 000'+F.pad(i+1),village:r[1],accName:i%4===3?'':r[0],accNo:i%4===3?'':'10000000'+F.pad(i+1),ifsc:i%4===3?'':'SMPL0000001',bank:i%4===3?'':'Sample Bank',branch:i%4===3?'':r[1]}));
+    d.fields.push(R({id:'smp_f'+i,plantId:P,farmerId:'smp_fa'+i,name:'Plot '+(i+1),crop:'Paddy straw',acres:r[2],harvestDate:D(r[3]),harvestSure:r[6]?'Confirmed':'Tentative',state:'Active',
+      lat:+lat.toFixed(6),lng:+lng.toFixed(6),boundary:[p(-1,-1),p(-1,1),p(1,1),p(1,-1)]}));
+  });
+  [['Sample Operator 1','Operator'],['Sample Operator 2','Operator'],['Sample Operator 3','Operator'],['Sample Operator 4','Operator'],['Sample Driver 1','Driver']].forEach(function(o,i){
+    d.operators.push(R({id:'smp_o'+i,name:o[0],role:o[1],phone:'90000 001'+F.pad(i+1),licenceNo:'SMP-DL-'+(100+i),licenceExpiry:D(i===2?12:400)}));});
+  // [code,type,make,model,reg,tractor,operator,hourMeter,serviceEvery]
+  [['TR-01','Tractor','Sample Make','55 HP','XX00AA0001','',0,1840,250],['TR-02','Tractor','Sample Make','50 HP','XX00AA0002','',1,2210,250],
+   ['TR-03','Tractor','Sample Make','55 HP','XX00AA0003','',2,960,250],['TR-04','Tractor','Sample Make','50 HP','XX00AA0004','',3,1415,250],
+   ['SL-01','Slasher','Sample Make','7 ft rotary','',1,1,0,0],['RK-01','Raker','Sample Make','8 wheel','',1,1,0,0],
+   ['BL-01','Baler','Sample Make','Round 120','',0,0,412,100],['RK-02','Raker','Sample Make','8 wheel','',3,3,0,0],['BL-02','Baler','Sample Make','Round 120','',2,2,388,100]].forEach(function(m,i){
+    d.machines.push(R({id:'smp_m'+i,code:m[0],type:m[1],make:m[2],model:m[3],regNo:m[4],tractorId:m[5]===''?'':'smp_m'+m[5],operatorId:'smp_o'+m[6],hourMeter:m[7]||'',serviceEvery:m[8]||'',
+      baleSize:m[1]==='Baler'?'Large (350-400 kg)':'',ownership:i===3||i===8?'Hired':'Owned',vendor:i===3||i===8?'Sample Agri Services':'',plantId:P,status:'Available'}));});
+  d.bases.push(R({id:'smp_b0',plantId:P,name:'Sample Equipment Base',location:'Mandi shed (sample)',lat:+(base[0]-0.014).toFixed(6),lng:+(base[1]+0.022).toFixed(6),caretaker:'Sample Watchman',phone:'90000 00301'}));
+  d.sets.push(R({id:'smp_s0',plantId:P,name:'Set A',machineIds:['smp_m0','smp_m1','smp_m4','smp_m5','smp_m6'],operatorId:'smp_o0',acresPerHour:2.2,shiftStart:'06:00',shiftHours:10,baseId:'smp_b0'}));
+  d.sets.push(R({id:'smp_s1',plantId:P,name:'Set B',machineIds:['smp_m2','smp_m3','smp_m7','smp_m8'],operatorId:'smp_o2',acresPerHour:1.8,shiftStart:'06:30',shiftHours:10,baseId:'smp_b0'}));
+  // history: fields 0..3 baled over the last three days; field 4 in progress today
+  var n=0;
+  function job(day,fi,mi,op,st,en,hrs,bales,status){var f=d.fields[fi],m=d.machines[mi];
+    d.jobs.push(R({id:'smp_j'+(n++),no:'JC-SMP-'+F.pad(n),plantId:P,date:D(day),fieldId:f.id,setId:mi>=7||mi===2||mi===3?'smp_s1':'smp_s0',machineId:m.id,operatorId:m.operatorId,operation:op,
+      status:status||'Done',plannedStart:st,plannedHours:hrs,startTime:st,endTime:status==='In progress'?'':en,hours:status==='In progress'?'':hrs,acresDone:status==='In progress'?'':f.acres,bales:bales||''}));}
+  job(-3,0,4,'Slashing','06:15','08:30',2.25);job(-3,0,5,'Raking','08:00','09:45',1.75);job(-3,0,6,'Baling','09:15','12:15',3,128);
+  job(-3,1,7,'Raking','06:45','08:15',1.5);job(-3,1,8,'Baling','08:15','10:30',2.25,76);
+  job(-2,2,4,'Slashing','06:30','09:45',3.25);job(-2,2,5,'Raking','08:30','11:00',2.5);job(-2,2,6,'Baling','10:00','14:15',4.25,181);
+  job(-1,3,7,'Raking','06:45','08:45',2);job(-1,3,8,'Baling','08:45','12:00',3.25,104);
+  job(0,4,4,'Slashing','06:15','09:15',3);job(0,4,6,'Baling','09:30','',3.25,0,'In progress');
+  [[-3,0,62,1832],[-3,2,48,953],[-2,0,70,1836],[-1,2,55,957],[0,1,45,2204]].forEach(function(x,i){
+    d.diesel.push(R({id:'smp_d'+i,plantId:P,date:D(x[0]),machineId:'smp_m'+x[1],litres:x[2],rate:88.5,hourMeter:x[3],source:i%2?'Bowser':'Fuel station',filledBy:'Sample Supervisor',billNo:'SMP-'+(500+i)}));});
+  [[-12,6,'Service','Full service',1,'nos',4200,3],[-3,6,'Consumable','Net wrap roll',1,'rolls',7800,0],[-2,6,'Consumable','Net wrap roll',1,'rolls',7800,0],[-1,8,'Consumable','Net wrap roll',1,'rolls',7800,0],
+   [-2,4,'Spare replaced','Blades',4,'nos',2600,1.5],[-1,7,'Spare replaced','Tine springs',6,'nos',900,0.5],[-1,8,'Breakdown repair','Pickup tines',5,'nos',1500,2]].forEach(function(x,i){
+    d.maint.push(R({id:'smp_x'+i,date:D(x[0]),machineId:'smp_m'+x[1],kind:x[2],item:x[3],qty:x[4],unit:x[5],cost:x[6],downtimeHrs:x[7]||'',doneBy:'Sample Supervisor'}));});
+  d.yards.push(R({id:'smp_y0',plantId:P,name:'Sample Dump Yard',location:'Khurana road (sample)',lat:+(base[0]+0.018).toFixed(6),lng:+(base[1]+0.012).toFixed(6),caretaker:'Sample Caretaker',phone:'90000 00201',capacity:600}));
+  d.trips.push(R({id:'smp_t0',no:'TR-SMP-01',plantId:P,date:D(-2),leg:'First mile',yardId:'smp_y0',status:'Delivered',vehicleNo:'XX00TR0101',vehicleType:'Tractor trolley',driver:'Sample Driver 1',driverPhone:'90000 00105',
+    pickups:[{fieldId:'smp_f0',bales:128}],dispatchTime:'15:15',arrivalTime:'16:00',receivedBales:128,freight:2400}));
+  d.trips.push(R({id:'smp_t1',no:'TR-SMP-02',plantId:P,date:D(-2),leg:'First mile',yardId:'smp_y0',status:'Delivered',vehicleNo:'XX00TR0102',vehicleType:'Tractor trolley',driver:'Sample Driver 2',
+    pickups:[{fieldId:'smp_f1',bales:40}],dispatchTime:'16:30',arrivalTime:'17:15',receivedBales:40,freight:900}));
+  d.trips.push(R({id:'smp_t3',no:'TR-SMP-03',plantId:P,date:D(-1),leg:'Second mile',yardId:'smp_y0',yardBales:60,pickups:[],status:'Delivered',vehicleNo:'XX00TK0301',vehicleType:'Truck',driver:'Plant Driver (sample)',
+    dispatchTime:'11:30',arrivalTime:'12:45',receivedBales:60,grossKg:26480,tareKg:5600,slipNo:'WB-SMP-11',freight:3200}));
+  d.trips.push(R({id:'smp_t4',no:'TR-SMP-04',plantId:P,date:D(-1),leg:'Direct',status:'Delivered',vehicleNo:'XX00TK0302',vehicleType:'Truck',driver:'Plant Driver 2 (sample)',
+    pickups:[{fieldId:'smp_f2',bales:47}],dispatchTime:'14:00',arrivalTime:'15:00',receivedBales:47,freight:2600}));
+  d.trips.push(R({id:'smp_t2',no:'TR-SMP-05',plantId:P,date:D(0),leg:'First mile',yardId:'smp_y0',status:'In transit',vehicleNo:'XX00TR0101',vehicleType:'Tractor trolley',driver:'Sample Driver 1',driverPhone:'90000 00105',
+    pickups:[{fieldId:'smp_f2',bales:62}],dispatchTime:'10:15'}));
+  d.payments.push(R({id:'smp_p0',plantId:P,farmerId:'smp_fa0',date:D(-1),amount:5000,mode:'Bank transfer',ref:'SMP-UPI-1'}));
+  return d;
+};
+
+</script>
+<script>
+(function(){var b=document.getElementById('themeBtn'),r=document.documentElement,m=document.querySelector('meta[name=theme-color]');
+  function show(){var d=r.getAttribute('data-theme')==='dark';b.textContent=d?'Light':'Dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');if(m)m.setAttribute('content',d?'#0F2744':'#1A75DA');}
+  b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('bof.theme',t);}catch(e){}show();});show();})();
+App.start();
+if('serviceWorker' in navigator && location.protocol==='https:'){Promise.reject().catch(function(){});}
+</script>
+</body>
+</html>
